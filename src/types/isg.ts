@@ -30,6 +30,7 @@ export interface PortfolioProduct {
   highlights: string[];
   businessImpact: string;
   whenToPitch: string;
+  licensingNote?: string;
 }
 
 export interface VideoChapter {
@@ -134,4 +135,14 @@ export interface SalesRank {
   title: string;
   badge: string;
   summary: string;
+}
+
+export interface SolutionLens {
+  id: string;
+  title: string;
+  shortLabel: string;
+  buyer: string;
+  accentHex: string;
+  pitchSummary: string;
+  productIds: string[];
 }

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowLeft, Building2, CheckCircle2, Layers, Target } from 'lucide-react';
+import { ArrowLeft, Building2, CheckCircle2, Info, Layers, Target } from 'lucide-react';
 import { getDivisionInfo, getPillarById } from '../../data/portfolioData';
 import { buildElevatorHref, buildPortfolioHref } from '../../logic/router';
 import type { PillarId, PortfolioProduct } from '../../types/isg';
@@ -62,6 +62,13 @@ function ProductCard({
       <div className="impact-note">
         <strong>Business Impact:</strong> {product.businessImpact}
       </div>
+
+      {product.licensingNote && (
+        <div className="licensing-note">
+          <Info size={14} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+          <span>{product.licensingNote}</span>
+        </div>
+      )}
 
       <div className="pitch-cue-note">
         <Target size={14} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />

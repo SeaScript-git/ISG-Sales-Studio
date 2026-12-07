@@ -76,9 +76,9 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         funnyQuote:
           '“We want on-prem GPU pooling for LLMs, software WAF load balancing without hardware tickets, AND instant Kubernetes golden paths for 18 dev squads!”',
         requirement:
-          'Combine 3 Pillars: Infrastructure (Private Cloud w/PAIS) + Networking (Avi / vDefend) + Platform (Tanzu Platform).',
+          'Combine 3 Pillars: Infrastructure (VCF w/PAIS* — add-on in EMEA) + Networking (Avi / vDefend) + Platform (Tanzu Platform).',
         seHint:
-          'Whisper from SE Alex: Combine P1 VCF (w/PAIS*) + P2 Avi Load Balancer + P3 Tanzu Platform!',
+          'Whisper from SE Alex: Combine P1 VCF (w/PAIS* — separate add-on in EMEA!) + P2 Avi Load Balancer + P3 Tanzu Platform!',
         seTransitionTease:
           'Three-pillar streak! Next stop Floor 30 — the Chief AI Officer’s Spring apps need clean-room data & a rogue AI agent just bought 10,000 staplers!',
         requiredPillars: ['infrastructure', 'networking', 'platform'],
@@ -183,7 +183,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         requirement:
           'Combine ALL 5 Pillars simultaneously: 1× Infrastructure, 1× Networking, 1× Platform, 1× Data Layer, and 1× Security.',
         seHint:
-          'Whisper from SE Alex: Pick 1 crate from EVERY pillar: P1 VCF (w/PAIS*) + P2 vDefend + P3 Tanzu Platform + P4 TrueSource Data + P5 AgentMinder!',
+          'Whisper from SE Alex: Pick 1 crate from EVERY pillar: P1 VCF (w/PAIS* — add-on in EMEA!) + P2 vDefend + P3 Tanzu Platform + P4 TrueSource Data + P5 AgentMinder!',
         seTransitionTease:
           'UNANIMOUS BOARD APPROVAL! You mastered all 5 Pillars across the Broadcom ISG Portfolio!',
         requiredPillars: ['infrastructure', 'networking', 'platform', 'data-layer', 'security'],

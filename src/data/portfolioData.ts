@@ -4,6 +4,7 @@ import type {
   PillarData,
   PillarId,
   PortfolioProduct,
+  SolutionLens,
 } from '../types/isg';
 
 export const PILLAR_ORDER: PillarId[] = [
@@ -89,6 +90,9 @@ export const SILICON_FOUNDATION = {
     'Broadcom’s Infrastructure Software Group runs atop industry-leading custom AI accelerators, high-radix Ethernet switching silicon, and high-speed storage/PCIe connectivity — giving enterprise private clouds hardware-to-software performance and resilience.',
 };
 
+export const PAIS_EMEA_FOOTNOTE =
+  '*EMEA Commercial Note: Private AI Services (PAIS) is not part of the standard VCF subscription in EMEA — it is licensed as a separate add-on.';
+
 export const PILLARS: PillarData[] = [
   {
     id: 'infrastructure',
@@ -99,7 +103,7 @@ export const PILLARS: PillarData[] = [
     heroGradient: 'linear-gradient(125deg, #101826 5%, #1d4ed8 115%)',
     eyebrow: 'Pillar 01 · Open Cloud & Mainframe Software',
     subtitle:
-      'Sovereign private cloud & Private AI (VCF w/PAIS*), carrier Telco cloud, Salt SecOps automation, HyperArmor ESX protection & Live Recovery — united with 5 core z/OS Mainframe solutions.',
+      'Sovereign private cloud & Private AI (VCF w/PAIS* — EMEA add-on), carrier Telco cloud, Salt SecOps automation, HyperArmor ESX protection & Live Recovery — united with 5 core z/OS Mainframe solutions.',
     tags: ['VCF (w/PAIS*)', 'HyperArmor', 'VLR', 'Salt SecOps', 'z/OS Mainframe (MSD)'],
     overviewIntro:
       'Broadcom’s Infrastructure pillar spans both Open Systems (VMware Cloud Foundation, HyperArmor, and Live Recovery) and the Mainframe Software Division (Db2, SYSVIEW, Workload Automation, CA Endevor, and Top Secret) so enterprises modernize private clouds without abandoning z/OS resilience.',
@@ -110,21 +114,23 @@ export const PILLARS: PillarData[] = [
         division: 'VCF',
         subGroup: 'open',
         slideLabel: 'VCF (w/PAIS*)',
-        name: 'VMware Cloud Foundation (w/ Private AI Services)',
+        name: 'VMware Cloud Foundation (w/ Private AI Services*)',
         shortName: 'VCF (w/PAIS*)',
         category: 'Open · Private Cloud & Private AI',
-        tagline: 'Full-stack private cloud with native Private AI Services (PAIS) for on-prem LLMs & GPUs',
+        tagline: 'Full-stack private cloud with Private AI Services (PAIS* — separate add-on in EMEA) for on-prem LLMs & GPUs',
         summary:
-          'Broadcom’s flagship integrated private cloud stack combining compute (vSphere), storage (vSAN), networking (NSX), and Cloud Operations/Automation — augmented with Private AI Services (PAIS) as a native supervisor service for GPU pooling, multi-tenant LLM serving, and confidential AI.',
+          'Broadcom’s flagship integrated private cloud stack combining compute (vSphere), storage (vSAN), networking (NSX), and Cloud Operations/Automation — expandable with Private AI Services (PAIS*) for GPU pooling, multi-tenant LLM serving, and confidential AI. In EMEA, PAIS is not part of the regular VCF subscription and is licensed as a separate add-on.',
         highlights: [
           'Unifies compute, storage, network, and lifecycle management under one predictable TCO model',
           'PAIS* runs LLMs and agentic AI locally with GPU pooling and Artifact Mirroring (`vcf pais amt`)',
           'Supports confidential computing so sensitive corporate IP never leaves the customer data center',
+          'EMEA Licensing: Private AI Services (PAIS) is not included in the standard VCF subscription in EMEA and must be quoted as an add-on',
         ],
         businessImpact:
           'Curbs spiraling public cloud bills while giving teams a sovereign, turn-key Private AI cloud.',
         whenToPitch:
-          'Pitch when CIOs complain about runaway public cloud costs or want on-prem GenAI/GPU pooling.',
+          'Pitch when CIOs complain about runaway public cloud costs or want on-prem GenAI/GPU pooling — in EMEA, always quote PAIS as a separate VCF add-on.',
+        licensingNote: PAIS_EMEA_FOOTNOTE,
       },
       {
         id: 'vcf-telco',
@@ -352,13 +358,13 @@ export const PILLARS: PillarData[] = [
         visualType: 'product-a',
         badge: 'Open Infrastructure (5)',
         visualBullets: [
-          'VCF (w/PAIS*) delivers full-stack Private Cloud + native Private AI GPU services',
+          'VCF (w/PAIS*) delivers full-stack Private Cloud + Private AI GPU services (EMEA: PAIS is a separate add-on, not in standard VCF)',
           'VCF Telco powers 5G Core & Edge; Salt Security Automation fixes CIS/CVE drift',
           'HyperArmor shields ESX hosts (virtual patching/SSH MFA) + VLR clean-room recovery',
         ],
         diagramNodes: ['VCF w/PAIS*', 'Salt SecOps', 'HyperArmor & VLR'],
         script:
-          'Let us walk through the 5 Open products: VCF with PAIS gives customers a unified private cloud plus on-prem Private AI Services. VCF Telco brings carrier-grade 5G reliability. Salt Security Automation enforces CIS compliance via API, HyperArmor protects the ESX hypervisor without reboots, and VMware Live Recovery (VLR) validates backups in an isolated clean room.',
+          'Let us walk through the 5 Open products: VCF with PAIS gives customers a unified private cloud plus on-prem Private AI Services — important EMEA note: Private AI Services (PAIS) is not part of the regular VCF subscription in EMEA, so always quote it as a separate add-on. VCF Telco brings carrier-grade 5G reliability. Salt Security Automation enforces CIS compliance via API, HyperArmor protects the ESX hypervisor without reboots, and VMware Live Recovery (VLR) validates backups in an isolated clean room.',
       },
       {
         id: 'infra-c3',
@@ -384,13 +390,13 @@ export const PILLARS: PillarData[] = [
         visualType: 'case-solution',
         badge: 'Elevator Pitch Tip',
         visualBullets: [
-          'Private AI & Cloud TCO questions? Reach for VCF (w/PAIS*) or VCF Telco',
+          'Private AI & Cloud TCO questions? Reach for VCF (w/PAIS* — remember: PAIS is an add-on in EMEA) or VCF Telco',
           'Hypervisor / Compliance / Ransomware? Pick HyperArmor, Salt SecOps, or VLR',
           'Mainframe Db2, monitoring, batch, DevOps, or access? Pick the matching MSD crate!',
         ],
         diagramNodes: ['VCF / HyperArmor / VLR', 'MSD Mainframe Suite', '3D Elevator Ready'],
         script:
-          'When you step into the 3D Elevator, remember how Infrastructure pairs with other pillars: VCF w/PAIS or HyperArmor often pair with vDefend or Tanzu Platform, while SYSVIEW and Top Secret shine in compliance pitches alongside ATP, DLP, and ZTNA. Head back to the Portfolio Map or launch the Elevator!',
+          'When you step into the 3D Elevator, remember how Infrastructure pairs with other pillars — and keep in mind that in EMEA, Private AI Services (PAIS) is licensed as a separate VCF add-on: VCF w/PAIS or HyperArmor often pair with vDefend or Tanzu Platform, while SYSVIEW and Top Secret shine in compliance pitches alongside ATP, DLP, and ZTNA. Head back to the Portfolio Map or launch the Elevator!',
       },
     ],
   },
@@ -1167,4 +1173,112 @@ export function getProductById(productId: string): PortfolioProduct | undefined 
 
 export function getDivisionInfo(code: DivisionCode): DivisionInfo {
   return DIVISION_MAP.get(code) ?? DIVISIONS[0];
+}
+
+export const PILLAR_LAYER_META: Record<
+  PillarId,
+  { layerNumber: string; verb: string; subtitle: string; accentHex: string }
+> = {
+  security: {
+    layerNumber: 'Layer 05',
+    verb: 'Protect',
+    subtitle: 'Zero-Trust Identity, API & Autonomous AI Agent Crown',
+    accentHex: '#be185d',
+  },
+  'data-layer': {
+    layerNumber: 'Layer 04',
+    verb: 'Trust & Feed',
+    subtitle: 'SLSA-3 Software Supply Chain, Hardened Data Services & DLP',
+    accentHex: '#d97706',
+  },
+  platform: {
+    layerNumber: 'Layer 03',
+    verb: 'Build & Orchestrate',
+    subtitle: 'Cloud-Native Apps, Multi-Cloud, DEM, Automation & SPM Governance',
+    accentHex: '#0f766e',
+  },
+  networking: {
+    layerNumber: 'Layer 02',
+    verb: 'Connect & Defend',
+    subtitle: 'Lateral Micro-Segmentation, Threat Prevention, ADC & NetOps',
+    accentHex: '#6d28d9',
+  },
+  infrastructure: {
+    layerNumber: 'Layer 01',
+    verb: 'Run & Recover',
+    subtitle: 'Dual-Engine Core: Open Private Cloud (VCF/PAIS) + Mainframe (z/OS)',
+    accentHex: '#1d4ed8',
+  },
+};
+
+export const SOLUTION_LENSES: SolutionLens[] = [
+  {
+    id: 'private-ai',
+    title: 'Sovereign Private AI',
+    shortLabel: 'Sovereign Private AI',
+    buyer: 'CIO / Chief AI Officer',
+    accentHex: '#2563eb',
+    pitchSummary:
+      'Run private LLMs on-prem with GPU pooling on VCF (w/PAIS* — licensed as a separate add-on in EMEA, not part of standard VCF), deploy AI apps on Tanzu & hardened TrueSource Data, inspect lateral flows with vDefend, block IP leaks via DLP, and govern autonomous agents with AgentMinder.',
+    productIds: [
+      'vcf-pais',
+      'vdefend',
+      'tanzu-platform',
+      'truesource-data-services',
+      'dlp',
+      'agentminder',
+    ],
+  },
+  {
+    id: 'zero-trust-ransomware',
+    title: 'Zero Trust & Ransomware Resilience',
+    shortLabel: 'Zero Trust & Cyber Recovery',
+    buyer: 'CISO / SecOps Lead',
+    accentHex: '#be185d',
+    pitchSummary:
+      'Protect ESX hypervisors against zero-days with HyperArmor, stop lateral spread via vDefend & ATP, enforce identity-first access with ZTNA & PAM, consolidate XDR with CBX, and recover cleanly in isolated sandboxes with VLR.',
+    productIds: ['hyperarmor', 'vlr', 'vdefend', 'atp', 'ztna', 'pam', 'cbx'],
+  },
+  {
+    id: 'hybrid-mainframe',
+    title: 'Hybrid Mainframe & Enterprise Ops',
+    shortLabel: 'Hybrid Mainframe Ops',
+    buyer: 'VP Infrastructure & Mainframe Lead',
+    accentHex: '#b91c1c',
+    pitchSummary:
+      'Keep mission-critical z/OS Core Systems fast, automated, and Zero-Trust compliant across Db2, SYSVIEW, Endevor & Top Secret — unified with Automic hybrid orchestration, NetOps visibility, and Clarity investment governance.',
+    productIds: [
+      'mgmt-db2',
+      'sysview',
+      'workload-automation',
+      'ca-endevor',
+      'top-secret',
+      'netops',
+      'automic',
+      'clarity',
+    ],
+  },
+  {
+    id: 'trusted-supply-chain',
+    title: 'Trusted Supply Chain & APIs',
+    shortLabel: 'Trusted Supply Chain & APIs',
+    buyer: 'VP Engineering / Platform Lead',
+    accentHex: '#0f766e',
+    pitchSummary:
+      'Ship CVE-hardened SLSA-3 Spring, OSS & Messaging services on Tanzu Platform, automate compliance drift remediation with Salt, deliver global traffic via Avi, and protect external APIs with Layer 7.',
+    productIds: [
+      'salt-security-automation',
+      'avi',
+      'tanzu-platform',
+      'truesource-spring',
+      'truesource-oss',
+      'truesource-msg-services',
+      'layer7',
+    ],
+  },
+];
+
+export function getProductRole(product: PortfolioProduct): string {
+  const sepIndex = product.category.indexOf('·');
+  return sepIndex >= 0 ? product.category.slice(sepIndex + 1).trim() : product.category;
 }

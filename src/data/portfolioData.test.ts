@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_PRODUCTS, DIVISIONS, PILLARS, SLIDE_PILLAR_ORDER } from './portfolioData';
+import {
+  ALL_PRODUCTS,
+  DIVISIONS,
+  PILLARS,
+  PILLAR_LAYER_META,
+  SLIDE_PILLAR_ORDER,
+  SOLUTION_LENSES,
+  getProductById,
+  getProductRole,
+} from './portfolioData';
 
 describe('ISG Broadcom Portfolio Data (30 official slide products)', () => {
   it('contains all 5 pillars and exactly 30 official slide products', () => {
@@ -40,5 +49,32 @@ describe('ISG Broadcom Portfolio Data (30 official slide products)', () => {
       expect(pillar.videoChapters).toHaveLength(4);
       expect(pillar.videoChapters[3].endSec).toBe(pillar.videoDurationSec);
     }
+  });
+
+  it('defines 4 valid cross-pillar Solution Lenses, layer metadata, and clean product roles', () => {
+    expect(Object.keys(PILLAR_LAYER_META)).toHaveLength(5);
+    expect(SOLUTION_LENSES).toHaveLength(4);
+
+    for (const lens of SOLUTION_LENSES) {
+      const uniqueIds = new Set(lens.productIds);
+      expect(uniqueIds.size).toBe(lens.productIds.length);
+      const spannedPillars = new Set<string>();
+      for (const productId of lens.productIds) {
+        const product = getProductById(productId);
+        expect(product, `Unknown productId ${productId} in lens ${lens.id}`).toBeDefined();
+        if (product) spannedPillars.add(product.pillarId);
+      }
+      expect(spannedPillars.size).toBeGreaterThanOrEqual(3);
+    }
+
+    for (const product of ALL_PRODUCTS) {
+      const role = getProductRole(product);
+      expect(role.length).toBeGreaterThan(3);
+      expect(role).not.toContain('·');
+    }
+
+    const vcfPais = getProductById('vcf-pais');
+    expect(vcfPais?.licensingNote).toContain('EMEA');
+    expect(vcfPais?.licensingNote).toContain('add-on');
   });
 });
