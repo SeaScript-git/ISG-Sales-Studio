@@ -101,7 +101,7 @@ export const PILLARS: PillarData[] = [
     shortName: 'Infrastructure',
     accentColor: '#2563eb',
     heroGradient: 'linear-gradient(125deg, #101826 5%, #1d4ed8 115%)',
-    eyebrow: 'Pillar 01 · Open Cloud & Mainframe Software',
+    eyebrow: 'Pillar 01 · Private Cloud & Mainframe Software',
     subtitle:
       'Sovereign private cloud & Private AI (VCF w/PAIS* — EMEA add-on), carrier Telco cloud, Salt SecOps automation, HyperArmor ESX protection & Live Recovery — united with 5 core z/OS Mainframe solutions.',
     tags: ['VCF (w/PAIS*)', 'HyperArmor', 'VLR', 'Salt SecOps', 'z/OS Mainframe (MSD)'],
@@ -331,18 +331,18 @@ export const PILLARS: PillarData[] = [
           'Pitch when Mainframe Security / CISO teams need strict least-privilege & Db2 separation of duties.',
       },
     ],
-    videoTitle: 'SE Briefing: Open Cloud (VCF w/PAIS*, HyperArmor, VLR) & z/OS Mainframe',
+    videoTitle: 'SE Briefing: Private Cloud (VCF w/PAIS*, HyperArmor, VLR) & z/OS Mainframe',
     videoDurationSec: 176,
     videoChapters: [
       {
         id: 'infra-c1',
-        title: '1. Open Cloud + Mainframe Together',
+        title: '1. Private Cloud + Mainframe Together',
         startSec: 0,
         endSec: 40,
         visualType: 'intro',
         badge: 'Pillar 01 Strategy',
         visualBullets: [
-          'Broadcom unifies Open Cloud Infrastructure (VCF, Telco, Salt, HyperArmor, VLR)',
+          'Broadcom unifies Private Cloud Infrastructure (VCF, Telco, Salt, HyperArmor, VLR)',
           'Backed by 5 mission-critical z/OS Mainframe Software Division (MSD) solutions',
           'Built atop Broadcom Silicon for predictable private cloud & AI economics',
         ],

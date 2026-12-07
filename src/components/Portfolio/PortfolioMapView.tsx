@@ -181,7 +181,7 @@ export function PortfolioMapView() {
           <h1>ISG Broadcom Portfolio — From Silicon to Sovereign AI</h1>
           <p>
             One unified software blueprint built on Broadcom Silicon: pairing{' '}
-            <strong>Open Cloud &amp; z/OS Mainframe Infrastructure</strong> with software-defined
+            <strong>Private Cloud &amp; z/OS Mainframe Infrastructure</strong> with software-defined
             networking, platform orchestration, hardened SLSA-3 data services, and Zero-Trust AI
             security. Click any product to jump directly to its Pillar deep dive and SE briefing.
           </p>
@@ -442,7 +442,7 @@ export function PortfolioMapView() {
                         <div className="infra-dual-engine">
                           <div className="infra-chamber open">
                             <div className="infra-chamber-head">
-                              <strong>OPEN CLOUD INFRASTRUCTURE</strong>
+                              <strong>PRIVATE CLOUD INFRASTRUCTURE</strong>
                               <span>{openProducts.length} Open Systems Products</span>
                             </div>
                             <div className="bp-cards-grid">

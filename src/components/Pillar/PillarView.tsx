@@ -158,7 +158,7 @@ export function PillarView({
 
           {pillarId === 'infrastructure' && (
             <h3 style={{ margin: '18px 0 10px', fontSize: '1.05rem', fontWeight: 800 }}>
-              Open Cloud Infrastructure ({openProducts.length})
+              Private Cloud Infrastructure ({openProducts.length})
             </h3>
           )}
 
