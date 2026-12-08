@@ -88,6 +88,7 @@ export interface ElevatorIntroBeat {
 }
 
 export interface ElevatorFloor {
+  id: string;
   floorNumber: number;
   stepIndex: number;
   label: string;
@@ -108,8 +109,15 @@ export interface ElevatorFloor {
   successQuip: string;
 }
 
+export type ElevatorTrackId =
+  | 'dynamic'
+  | 'cloud-ai'
+  | 'mainframe-ops'
+  | 'cyber-hybrid'
+  | 'devops-agentic';
+
 export interface ElevatorScenarioSet {
-  id: 'cloud-ai' | 'mainframe-ops';
+  id: Exclude<ElevatorTrackId, 'dynamic'>;
   label: string;
   subtitle: string;
   floors: ElevatorFloor[];

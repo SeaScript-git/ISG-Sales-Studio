@@ -102,3 +102,15 @@ export function playElevatorDing(): void {
 export function playElevatorAscend(): void {
   tone(220, 0.45, 'triangle', 0.06, 0, 520);
 }
+
+export function playEasterEggChime(): void {
+  tone(587.33, 0.1, 'sine', 0.08, 0);
+  tone(783.99, 0.1, 'sine', 0.08, 0.08);
+  tone(1046.5, 0.14, 'triangle', 0.09, 0.16);
+  tone(1318.51, 0.26, 'sine', 0.09, 0.25);
+}
+
+export function playRubberDuckSqueak(): void {
+  tone(920, 0.08, 'sine', 0.09, 0, 1480);
+  tone(1380, 0.11, 'sine', 0.08, 0.09, 780);
+}

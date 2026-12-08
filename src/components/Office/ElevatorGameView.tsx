@@ -1,8 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Building2, Layers, Rocket } from 'lucide-react';
-import { ALL_PRODUCTS, PILLARS, getDivisionInfo } from '../../data/portfolioData';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Award,
+  Building2,
+  Layers,
+  Rocket,
+  Shuffle,
+} from 'lucide-react';
+import { ALL_PRODUCTS, PILLARS, getDivisionInfo, getProductById } from '../../data/portfolioData';
 import { ELEVATOR_INTRO_BEATS, ELEVATOR_SCENARIO_SETS } from '../../data/elevatorFloors';
-import { evaluateElevatorPitch } from '../../logic/elevatorEngine';
+import { drawDynamicElevatorRun, evaluateElevatorPitch } from '../../logic/elevatorEngine';
 import { buildPillarHref, buildPortfolioHref } from '../../logic/router';
 import {
   isSfxEnabled,
@@ -17,12 +25,17 @@ import {
   setSfxEnabled as setAudioSfxEnabled,
 } from '../../logic/soundFx';
 import type {
+  ElevatorFloor,
   ElevatorPhase,
   ElevatorPitchResult,
-  ElevatorScenarioSet,
+  ElevatorTrackId,
   PillarId,
 } from '../../types/isg';
-import { Elevator3DScene, type ElevatorFxTrigger } from './Elevator3DScene';
+import {
+  ELEVATOR_EASTER_EGGS,
+  Elevator3DScene,
+  type ElevatorFxTrigger,
+} from './Elevator3DScene';
 
 export interface ElevatorSummaryData {
   score: number;
@@ -36,20 +49,64 @@ export interface ElevatorSummaryData {
 
 interface ElevatorGameViewProps {
   bestElevatorScore: number;
+  discoveredEasterEggs: string[];
+  onDiscoverEasterEgg: (eggId: string) => boolean;
+  onOpenCertificate: () => void;
   onElevatorCompleted: (summary: ElevatorSummaryData) => void;
   onPillarMastered: (pillarId: PillarId) => void;
 }
 
+const RECENT_FLOORS_SESSION_KEY = 'isg-elevator-recent-floors-v1';
+
+function readRecentFloorIds(): string[] {
+  try {
+    const raw = sessionStorage.getItem(RECENT_FLOORS_SESSION_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function recordRunFloorIds(newIds: string[]): string[] {
+  const prev = readRecentFloorIds();
+  const combined = [...prev, ...newIds].slice(-15);
+  try {
+    sessionStorage.setItem(RECENT_FLOORS_SESSION_KEY, JSON.stringify(combined));
+  } catch {
+    /* ignore */
+  }
+  return combined;
+}
+
+function getTrackLabel(trackId: ElevatorTrackId): string {
+  if (trackId === 'dynamic') {
+    return 'Dynamic Mix (20-Scenario Pool)';
+  }
+  return ELEVATOR_SCENARIO_SETS.find((s) => s.id === trackId)?.label ?? 'Dynamic Mix';
+}
+
 export function ElevatorGameView({
   bestElevatorScore,
+  discoveredEasterEggs,
+  onDiscoverEasterEgg,
+  onOpenCertificate,
   onElevatorCompleted,
   onPillarMastered,
 }: ElevatorGameViewProps) {
-  const [scenarioSetId, setScenarioSetId] = useState<ElevatorScenarioSet['id']>('cloud-ai');
+  const [trackId, setTrackId] = useState<ElevatorTrackId>('dynamic');
+  const [floors, setFloors] = useState<ElevatorFloor[]>(() => {
+    const recent = readRecentFloorIds();
+    const drawn = drawDynamicElevatorRun('dynamic', recent);
+    recordRunFloorIds(drawn.map((f) => f.id));
+    return drawn;
+  });
+  const [runNumber, setRunNumber] = useState(1);
   const [phase, setPhase] = useState<ElevatorPhase>('intro');
   const [introBeatIndex, setIntroBeatIndex] = useState(0);
   const [floorIdx, setFloorIdx] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState(ELEVATOR_SCENARIO_SETS[0].floors[0].durationSec);
+  const [secondsLeft, setSecondsLeft] = useState(() => floors[0]?.durationSec ?? 28);
   const [score, setScore] = useState(0);
   const [arrMillions, setArrMillions] = useState(0);
   const [streak, setStreak] = useState(1);
@@ -63,11 +120,9 @@ export function ElevatorGameView({
   const fxCounterRef = useRef(0);
   const phaseTimeoutRef = useRef<number | null>(null);
 
-  const activeSet =
-    ELEVATOR_SCENARIO_SETS.find((s) => s.id === scenarioSetId) ?? ELEVATOR_SCENARIO_SETS[0];
-  const floors = activeSet.floors;
   const currentFloor = floors[floorIdx] ?? floors[0];
   const nextFloor = floors[floorIdx + 1];
+  const activeTrackLabel = getTrackLabel(trackId);
 
   const clearScheduledPhase = useCallback(() => {
     if (phaseTimeoutRef.current !== null) {
@@ -96,44 +151,52 @@ export function ElevatorGameView({
 
       phaseTimeoutRef.current = window.setTimeout(() => {
         setPhase('playing');
-      }, 1500);
+      }, 1150);
     },
     [clearScheduledPhase, floors],
   );
 
-  const switchScenarioSet = (newSetId: ElevatorScenarioSet['id']) => {
-    clearScheduledPhase();
-    const nextSet = ELEVATOR_SCENARIO_SETS.find((s) => s.id === newSetId) ?? ELEVATOR_SCENARIO_SETS[0];
-    setScenarioSetId(newSetId);
-    setScore(0);
-    setArrMillions(0);
-    setStreak(1);
-    setMaxStreak(1);
-    setBullseyesHit(0);
-    setIntroBeatIndex(0);
-    setFloorIdx(0);
-    setSecondsLeft(nextSet.floors[0].durationSec);
-    setSelectedCardIds([]);
-    setLastResult(null);
-    setPhase('intro');
-    playElevatorDing();
-  };
+  const launchFreshRide = useCallback(
+    (nextTrackId: ElevatorTrackId, skipLobbyIntro = false) => {
+      clearScheduledPhase();
+      const recent = readRecentFloorIds();
+      const freshFloors = drawDynamicElevatorRun(nextTrackId, recent);
+      if (nextTrackId === 'dynamic') {
+        recordRunFloorIds(freshFloors.map((f) => f.id));
+      }
+      setTrackId(nextTrackId);
+      setFloors(freshFloors);
+      setRunNumber((prev) => prev + 1);
+      setScore(0);
+      setArrMillions(0);
+      setStreak(1);
+      setMaxStreak(1);
+      setBullseyesHit(0);
+      setIntroBeatIndex(0);
+      setFloorIdx(0);
+      setSecondsLeft(freshFloors[0].durationSec);
+      setSelectedCardIds([]);
+      setLastResult(null);
 
-  const startNewRide = useCallback(() => {
-    clearScheduledPhase();
-    setScore(0);
-    setArrMillions(0);
-    setStreak(1);
-    setMaxStreak(1);
-    setBullseyesHit(0);
-    setIntroBeatIndex(0);
-    setFloorIdx(0);
-    setSecondsLeft(floors[0].durationSec);
-    setSelectedCardIds([]);
-    setLastResult(null);
-    setPhase('intro');
-    playElevatorDing();
-  }, [clearScheduledPhase, floors]);
+      if (skipLobbyIntro) {
+        startFloorBoarding(0, freshFloors);
+      } else {
+        setPhase('intro');
+        playElevatorDing();
+      }
+    },
+    [clearScheduledPhase, startFloorBoarding],
+  );
+
+  const handleDiscoverEggWithBonus = useCallback(
+    (eggId: string) => {
+      const isNew = onDiscoverEasterEgg(eggId);
+      if (isNew) {
+        setScore((prev) => prev + 50);
+      }
+    },
+    [onDiscoverEasterEgg],
+  );
 
   const handleAdvanceIntro = useCallback(() => {
     if (introBeatIndex < ELEVATOR_INTRO_BEATS.length - 1) {
@@ -162,8 +225,8 @@ export function ElevatorGameView({
           setStreak(1);
           setLastResult({
             outcome: 'conflict',
-            headline: 'Elevator Doors Closed!',
-            seMessage: `Time ran out before ${currentFloor.label}’s ${currentFloor.requiredPillars.length}-pillar pitch was locked in.`,
+            headline: 'Capsule Doors Closed!',
+            seMessage: `Time ran out before ${currentFloor.label}’s ${currentFloor.requiredPillars.length}-pillar pitch was closed.`,
             executiveQuip: currentFloor.failQuip,
             isBullseye: false,
             basePoints: 0,
@@ -183,20 +246,33 @@ export function ElevatorGameView({
     return () => window.clearInterval(timer);
   }, [phase, currentFloor]);
 
-  const toggleCard = (cardId: string) => {
-    if (phase !== 'playing') return;
-    setSelectedCardIds((prev) => {
-      if (prev.includes(cardId)) {
-        playDrop();
-        return prev.filter((id) => id !== cardId);
-      }
-      playPickup();
-      if (prev.length >= currentFloor.requiredPillars.length) {
-        return [...prev.slice(0, currentFloor.requiredPillars.length - 1), cardId];
-      }
-      return [...prev, cardId];
-    });
-  };
+  const toggleCard = useCallback(
+    (cardId: string) => {
+      if (phase !== 'playing') return;
+      setSelectedCardIds((prev) => {
+        if (prev.includes(cardId)) {
+          playDrop();
+          return prev.filter((id) => id !== cardId);
+        }
+        playPickup();
+        const incoming = getProductById(cardId);
+        // If briefcase is already at capacity, replace same-pillar card first if present, otherwise replace last slot
+        if (prev.length >= currentFloor.requiredPillars.length && incoming) {
+          const samePillarIdx = prev.findIndex(
+            (existingId) => getProductById(existingId)?.pillarId === incoming.pillarId,
+          );
+          if (samePillarIdx >= 0) {
+            const copy = [...prev];
+            copy[samePillarIdx] = cardId;
+            return copy;
+          }
+          return [...prev.slice(0, currentFloor.requiredPillars.length - 1), cardId];
+        }
+        return [...prev, cardId];
+      });
+    },
+    [phase, currentFloor.requiredPillars.length],
+  );
 
   const advanceFromCelebrateToNextFloor = useCallback(() => {
     clearScheduledPhase();
@@ -205,7 +281,7 @@ export function ElevatorGameView({
     setPhase('ascending');
     phaseTimeoutRef.current = window.setTimeout(() => {
       startFloorBoarding(floorIdx + 1);
-    }, 1200);
+    }, 1050);
   }, [clearScheduledPhase, floorIdx, floors.length, startFloorBoarding]);
 
   const handlePitchDeal = useCallback(() => {
@@ -222,12 +298,15 @@ export function ElevatorGameView({
     if (res.outcome === 'conflict') {
       playConflict();
       setStreak(1);
-      emitFx('conflict', 'PITCH REJECTED!');
+      emitFx('conflict', 'STACK CONFLICT!');
       setPhase('conflict');
       return;
     }
 
-    const nextScore = score + res.totalPoints;
+    const fastCloseBonus =
+      currentFloor.durationSec > 0 && secondsLeft / currentFloor.durationSec >= 0.62 ? 50 : 0;
+    const earnedPoints = res.totalPoints + fastCloseBonus;
+    const nextScore = score + earnedPoints;
     const nextArr = arrMillions + res.dealValueAwarded;
     const nextStreak = Math.min(5, streak + 1);
     const nextMaxStreak = Math.max(maxStreak, nextStreak);
@@ -241,12 +320,23 @@ export function ElevatorGameView({
 
     currentFloor.requiredPillars.forEach((pid) => onPillarMastered(pid));
 
-    emitFx(
-      'signed',
-      res.isBullseye
-        ? `BULLSEYE +$${res.dealValueAwarded}M!`
-        : `SIGNED +$${res.dealValueAwarded}M!`,
-    );
+    const callout = res.isBullseye
+      ? fastCloseBonus > 0
+        ? `⚡ FAST BULLSEYE +$${res.dealValueAwarded}M!`
+        : `BULLSEYE +$${res.dealValueAwarded}M!`
+      : fastCloseBonus > 0
+        ? `⚡ FAST CLOSE +$${res.dealValueAwarded}M!`
+        : `SIGNED +$${res.dealValueAwarded}M!`;
+
+    emitFx('signed', callout);
+
+    if (fastCloseBonus > 0) {
+      setLastResult({
+        ...res,
+        totalPoints: earnedPoints,
+        seMessage: `${res.seMessage} Lightning Close Bonus (+50 pts)!`,
+      });
+    }
 
     if (floorIdx >= floors.length - 1) {
       playVictoryFanfare();
@@ -258,7 +348,7 @@ export function ElevatorGameView({
         bullseyesHit: nextBullseyes,
         floorsCleared: floors.length,
         reachedPenthouse: true,
-        scenarioLabel: activeSet.label,
+        scenarioLabel: activeTrackLabel,
       });
     } else {
       playDealClosed(streak);
@@ -276,7 +366,7 @@ export function ElevatorGameView({
     bullseyesHit,
     floorIdx,
     floors.length,
-    activeSet.label,
+    activeTrackLabel,
     emitFx,
     onPillarMastered,
     onElevatorCompleted,
@@ -327,33 +417,52 @@ export function ElevatorGameView({
     setAudioSfxEnabled(next);
   };
 
+  const totalEggs = Object.keys(ELEVATOR_EASTER_EGGS).length;
+
   return (
     <>
       <section
         className="uhero"
-        style={{ background: 'linear-gradient(125deg, #13162b 5%, #364fc7 115%)' }}
+        style={{
+          background:
+            'linear-gradient(125deg, #101826 5%, #233876 70%, #2a3a8f 115%)',
+        }}
       >
         <div className="uhero-inner">
-          <span className="eyebrow">Broadcom ISG · 30-Product Cross-Pillar Elevator Challenge</span>
+          <span className="eyebrow">
+            Broadcom ISG · Panoramic Glass Elevator Challenge · 20 Scenarios
+          </span>
           <h1>Elevator Pitch Panic! (2 → 5 Pillars)</h1>
           <p>
-            Ride the panoramic 3D glass elevator alone with SE Alex, prep in the lobby, and pitch 5
-            C-Suite executives up to Floor 50 Penthouse using all 30 official Broadcom ISG products!
+            Step into the modern high-rise glass elevator with SE Alex, pitch real C-Suite
+            executives as they board from Floor 10 to Floor 50 Penthouse, spot{' '}
+            <strong>{totalEggs} hidden Easter eggs</strong>, and get fresh questions every ride!
           </p>
           <div className="mode-switch-row">
             <a className="mode-pill" style={{ textDecoration: 'none' }} href={buildPortfolioHref()}>
               <Layers size={15} aria-hidden="true" />
-              Portfolio Map (All 30 Products)
+              Portfolio Map
             </a>
+
+            <button
+              type="button"
+              className={`mode-pill ${trackId === 'dynamic' ? 'active' : ''}`}
+              onClick={() => launchFreshRide('dynamic', phase !== 'intro')}
+              title="Draws 5 non-repeating questions across all 20 scenarios every playthrough"
+            >
+              <Shuffle size={15} aria-hidden="true" />
+              Dynamic Mix (Fresh Run)
+            </button>
+
             {ELEVATOR_SCENARIO_SETS.map((set) => (
               <button
                 key={set.id}
                 type="button"
-                className={`mode-pill ${scenarioSetId === set.id ? 'active' : ''}`}
-                onClick={() => switchScenarioSet(set.id)}
+                className={`mode-pill ${trackId === set.id ? 'active' : ''}`}
+                onClick={() => launchFreshRide(set.id, phase !== 'intro')}
               >
                 <Building2 size={15} aria-hidden="true" />
-                {set.label}
+                {set.label.split(' · ')[0]} · {set.label.split(' · ')[1]}
               </button>
             ))}
           </div>
@@ -362,25 +471,55 @@ export function ElevatorGameView({
 
       <div className="content-wrap">
         <section className="section-block" aria-labelledby="elevator-stage-heading">
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginBottom: 8 }}>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 10,
+              marginBottom: 10,
+            }}
+          >
             <div>
               <span className="kind">
-                {activeSet.label} · {phase === 'intro' ? 'Lobby Intro' : `${currentFloor.label} (${currentFloor.requiredPillars.length} Pillars)`}
+                {activeTrackLabel} · Ride #{runNumber} ·{' '}
+                {phase === 'intro'
+                  ? 'Lobby Briefing'
+                  : `${currentFloor.label} (${currentFloor.requiredPillars.length} Pillars)`}
               </span>
               <h2 id="elevator-stage-heading" className="section-title" style={{ marginBottom: 0 }}>
                 {phase === 'intro'
-                  ? 'Inside the Express Glass Lift (Zero-Scroll HUD Selection)'
+                  ? 'Inside the High-Rise Glass Elevator (Keys 1–0 & Enter Supported)'
                   : currentFloor.title}
               </h2>
             </div>
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               {bestElevatorScore > 0 && (
                 <span className="pillar-tag">Best: {bestElevatorScore} pts</span>
               )}
+              <button
+                type="button"
+                className="btn sm"
+                onClick={() => launchFreshRide('dynamic', true)}
+                title="Draw 5 brand-new non-repeating questions immediately"
+              >
+                <Shuffle size={14} aria-hidden="true" />
+                New Questions
+              </button>
+              <button type="button" className="btn sm" onClick={onOpenCertificate}>
+                <Award size={14} aria-hidden="true" />
+                Wall Certificate
+              </button>
               {phase === 'finished' && (
-                <button type="button" className="btn primary sm" onClick={startNewRide}>
+                <button
+                  type="button"
+                  className="btn primary sm"
+                  onClick={() => launchFreshRide(trackId, true)}
+                >
                   <Rocket size={15} aria-hidden="true" />
-                  Ride Again!
+                  Ride Again (Fresh Questions)!
                 </button>
               )}
             </div>
@@ -400,6 +539,8 @@ export function ElevatorGameView({
             lastResult={lastResult}
             sfxEnabled={sfxEnabled}
             fxTrigger={fxTrigger}
+            discoveredEasterEggs={discoveredEasterEggs}
+            onDiscoverEasterEgg={handleDiscoverEggWithBonus}
             onToggleSfx={handleToggleSfx}
             onAdvanceIntro={handleAdvanceIntro}
             onSkipIntro={handleSkipIntro}

@@ -56,12 +56,15 @@ export function HeaderBar({
             </span>
           </div>
 
-          {allMastered && (
-            <button type="button" className="header-btn accent" onClick={onOpenCertificate}>
-              <Award size={16} aria-hidden="true" />
-              Certificate
-            </button>
-          )}
+          <button
+            type="button"
+            className={`header-btn ${allMastered ? 'accent' : ''}`}
+            onClick={onOpenCertificate}
+            title="Open & Print Your Broadcom ISG Wall Certificate"
+          >
+            <Award size={16} aria-hidden="true" />
+            <span>Certificate</span>
+          </button>
 
           <button
             type="button"

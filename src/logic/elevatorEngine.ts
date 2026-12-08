@@ -1,5 +1,91 @@
 import { getPillarById, getProductById } from '../data/portfolioData';
-import type { ElevatorFloor, ElevatorPitchResult, PillarId, SalesRank } from '../types/isg';
+import { ELEVATOR_SCENARIO_SETS } from '../data/elevatorFloors';
+import type {
+  ElevatorFloor,
+  ElevatorPitchResult,
+  ElevatorTrackId,
+  PillarId,
+  SalesRank,
+} from '../types/isg';
+
+function shuffleArray<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function drawDynamicElevatorRun(
+  trackId: ElevatorTrackId,
+  excludeFloorIds: string[] = [],
+  shuffleDeck = true,
+): ElevatorFloor[] {
+  if (trackId !== 'dynamic') {
+    const chosenSet =
+      ELEVATOR_SCENARIO_SETS.find((s) => s.id === trackId) ?? ELEVATOR_SCENARIO_SETS[0];
+    return chosenSet.floors.map((floor) => ({
+      ...floor,
+      deckProductIds: shuffleDeck ? shuffleArray(floor.deckProductIds) : [...floor.deckProductIds],
+    }));
+  }
+
+  const fullExclude = new Set(excludeFloorIds);
+  const lastRunExclude = new Set(excludeFloorIds.slice(-5));
+  const floorCount = ELEVATOR_SCENARIO_SETS[0].floors.length;
+  const drawn: ElevatorFloor[] = [];
+
+  for (let tierIdx = 0; tierIdx < floorCount; tierIdx++) {
+    const allTierCandidates = ELEVATOR_SCENARIO_SETS.map((set) => set.floors[tierIdx]).filter(
+      Boolean,
+    );
+    let pool = allTierCandidates.filter((f) => !fullExclude.has(f.id));
+    if (pool.length === 0) {
+      pool = allTierCandidates.filter((f) => !lastRunExclude.has(f.id));
+    }
+    if (pool.length === 0) {
+      pool = allTierCandidates;
+    }
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    drawn.push({
+      ...picked,
+      deckProductIds: shuffleDeck
+        ? shuffleArray(picked.deckProductIds)
+        : [...picked.deckProductIds],
+    });
+  }
+
+  return drawn;
+}
+
+export interface AlignedSlotState {
+  slotCards: Array<string | undefined>;
+  extraWarningCardIds: string[];
+}
+
+export function alignSelectionsToRequiredSlots(
+  requiredPillars: PillarId[],
+  selectedProductIds: string[],
+): AlignedSlotState {
+  const slotCards: Array<string | undefined> = requiredPillars.map(() => undefined);
+  const extraWarningCardIds: string[] = [];
+
+  for (const cardId of selectedProductIds) {
+    const prod = getProductById(cardId);
+    if (!prod) continue;
+    const slotIdx = requiredPillars.findIndex(
+      (pid, idx) => pid === prod.pillarId && slotCards[idx] === undefined,
+    );
+    if (slotIdx >= 0) {
+      slotCards[slotIdx] = cardId;
+    } else {
+      extraWarningCardIds.push(cardId);
+    }
+  }
+
+  return { slotCards, extraWarningCardIds };
+}
 
 export function evaluateElevatorPitch(
   floor: ElevatorFloor,

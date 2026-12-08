@@ -5,22 +5,22 @@ export const ELEVATOR_INTRO_BEATS: ElevatorIntroBeat[] = [
     id: 'intro-lobby',
     speaker: 'SE Alex',
     floorDisplay: 'LOBBY · FL 01',
-    text: '“Morning! Step into the panoramic glass lift with me — the Fortune 500 Boardroom is up on Floor 50 Penthouse. Looks like we’ve got the elevator all to ourselves for a quick portfolio warm-up!”',
-    tip: 'You and SE Alex are alone in the glass cabin on your way up.',
+    text: '“Morning! Hop in the glass elevator with me — our Fortune 500 Boardroom meeting is up on Floor 50 Penthouse. Looks like we’ve got the lift to ourselves for a quick warm-up before Floor 10!”',
+    tip: 'Tip: Move your mouse to look around — 5 cheeky Easter eggs are hidden in the elevator & city skyline!',
   },
   {
     id: 'intro-rules',
     speaker: 'SE Alex',
-    floorDisplay: 'RISING · FL 05',
-    text: '“Here’s how we win: executives hop on at Floors 10, 20, 30, 40, and 50 with real Broadcom ISG problems spanning our 30 official products. Pick the matching cards right inside this HUD, fill every required Pillar slot, and hit PITCH DEAL! before the doors open!”',
-    tip: 'Goal: Close all 5 C-Suite executives (2 → 3 → 3 → 4 → ALL 5 Pillars) for $120M ARR!',
+    floorDisplay: 'GOING UP · FL 05',
+    text: '“Here’s the game plan: five C-Suite executives will step into the elevator between Floor 10 and Floor 50. Pick 1 matching Broadcom ISG product per required Pillar (click or press 1–0), then hit PITCH DEAL! before the doors open!”',
+    tip: 'Dynamic Mix serves fresh executive questions every time you ride again!',
   },
   {
     id: 'intro-call',
     speaker: 'SE Alex',
     floorDisplay: 'DING! · FL 10',
-    text: '“Hold on — someone just smashed the Floor 10 call button! Get ready to combine 2 Pillars right inside the elevator HUD. Let’s open the doors!”',
-    tip: 'Hint: Use "Ask SE Hint" anytime for a quick whisper on which Pillars to combine.',
+    text: '“Heads up — someone just hit the Floor 10 call button! Two Pillars on the clock to kick off our $120M run. Doors are opening now!”',
+    tip: 'Press H or click "Ask SE Hint" anytime for a quick whisper from Alex.',
   },
 ];
 
@@ -31,6 +31,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
     subtitle: 'VCF (w/PAIS*), HyperArmor, VLR, vDefend, Avi, Tanzu, TrueSource & AgentMinder',
     floors: [
       {
+        id: 'a-f10-hypervisor-lateral',
         floorNumber: 10,
         stepIndex: 1,
         label: 'Floor 10',
@@ -45,7 +46,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         seHint:
           'Whisper from SE Alex: Pick HyperArmor (or VCF w/PAIS*) from P1 Infrastructure + vDefend (or ATP) from P2 Networking!',
         seTransitionTease:
-          'Hypervisor sealed and lateral traffic blocked! Brace for Floor 20 — the Platform VP wants Private AI, WAF load balancing & Kubernetes golden paths (3 Pillars)!',
+          'Hypervisor sealed and lateral traffic blocked! Next up on Floor 20 — 3 Pillars on the clock!',
         requiredPillars: ['infrastructure', 'networking'],
         bullseyeProductIds: ['hyperarmor', 'vdefend'],
         deckProductIds: [
@@ -66,6 +67,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“Signed! Hypervisor hardened with HyperArmor and east-west locked down by vDefend!”',
       },
       {
+        id: 'a-f20-private-ai-k8s',
         floorNumber: 20,
         stepIndex: 2,
         label: 'Floor 20',
@@ -80,7 +82,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         seHint:
           'Whisper from SE Alex: Combine P1 VCF (w/PAIS* — separate add-on in EMEA!) + P2 Avi Load Balancer + P3 Tanzu Platform!',
         seTransitionTease:
-          'Three-pillar streak! Next stop Floor 30 — the Chief AI Officer’s Spring apps need clean-room data & a rogue AI agent just bought 10,000 staplers!',
+          'Three-pillar streak! Next stop Floor 30 — an executive crisis spanning 3 Pillars!',
         requiredPillars: ['infrastructure', 'networking', 'platform'],
         bullseyeProductIds: ['vcf-pais', 'avi', 'tanzu-platform'],
         deckProductIds: [
@@ -101,6 +103,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“Boom! VCF w/PAIS*, Avi WAF, and Tanzu Platform working as one!”',
       },
       {
+        id: 'a-f30-spring-rogue-agents',
         floorNumber: 30,
         stepIndex: 3,
         label: 'Floor 30',
@@ -115,7 +118,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         seHint:
           'Whisper from SE Alex: Skip P1 & P2 here! Grab P3 Tanzu Platform + P4 TrueSource Spring (or DLP) + P5 AgentMinder!',
         seTransitionTease:
-          'Agent grounded and Spring apps secured! Floor 40 next — the Global CISO needs 4 Pillars for Monday’s DORA & Ransomware Audit!',
+          'Agent grounded and Spring apps secured! Floor 40 next — 4 Pillars under pressure!',
         requiredPillars: ['platform', 'data-layer', 'security'],
         bullseyeProductIds: ['tanzu-platform', 'truesource-spring', 'agentminder'],
         deckProductIds: [
@@ -136,6 +139,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“Spring apps patched, data protected, and AgentMinder keeping every AI bot in bounds!”',
       },
       {
+        id: 'a-f40-cleanroom-xdr',
         floorNumber: 40,
         stepIndex: 4,
         label: 'Floor 40',
@@ -150,7 +154,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         seHint:
           'Whisper from SE Alex: Everything EXCEPT Platform! Combine P1 VLR + P2 Edge SWG + P4 Symantec DLP + P5 Symantec CBX (or ZTNA)!',
         seTransitionTease:
-          'CISO audit crushed! Final ascent to Floor 50 Penthouse — the CEO wants ALL FIVE Broadcom ISG Pillars for $50M!',
+          'CISO audit crushed! Final ascent to Floor 50 Penthouse — ALL FIVE Broadcom ISG Pillars for $50M!',
         requiredPillars: ['infrastructure', 'networking', 'data-layer', 'security'],
         bullseyeProductIds: ['vlr', 'edge-swg', 'dlp', 'cbx'],
         deckProductIds: [
@@ -171,10 +175,11 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“Clean-room recovery, Edge SWG, DLP & CBX XDR approved! Onward to the Penthouse!”',
       },
       {
+        id: 'a-f50-private-ai-penthouse',
         floorNumber: 50,
         stepIndex: 5,
         label: 'Floor 50 · Penthouse',
-        title: 'PENTHOUSE FINALE: All 5 ISG Pillars ($50M)',
+        title: 'PENTHOUSE FINALE: Sovereign AI & Zero Trust ($50M)',
         executiveRole: 'Fortune 500 CEO',
         executiveProp: 'golden-crown',
         executiveShirtColor: 0x1d1f33,
@@ -216,9 +221,11 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
   {
     id: 'mainframe-ops',
     label: 'Set B · Mainframe, Telco, Supply Chain & NetOps',
-    subtitle: 'VCF Telco, Salt SecOps, MSD Mainframe (DB2/SYSVIEW/Endevor/Top Secret), NetOps, AppNeta, Automic, TrueSource OSS/Msg, Layer 7 & PAM',
+    subtitle:
+      'VCF Telco, Salt SecOps, MSD Mainframe (DB2/SYSVIEW/Endevor/Top Secret), NetOps, AppNeta, Automic, TrueSource OSS/Msg, Layer 7 & PAM',
     floors: [
       {
+        id: 'b-f10-telco-netops',
         floorNumber: 10,
         stepIndex: 1,
         label: 'Floor 10',
@@ -230,10 +237,9 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
           '“Our 5G Core rollout across 400 edge sites is blind to multi-vendor packet drops! Unify our carrier cloud and network root-cause telemetry before Floor 20!”',
         requirement:
           'Combine 1 Infrastructure block (VCF Telco) + 1 Networking block (DX NetOps).',
-        seHint:
-          'Whisper from SE Alex: Combine P1 VCF Telco + P2 DX NetOps!',
+        seHint: 'Whisper from SE Alex: Combine P1 VCF Telco + P2 DX NetOps!',
         seTransitionTease:
-          '5G Core telemetry is crystal clear! Next stop Floor 20 — CIS compliance drift, SaaS slowdowns & manual workflows across 3 Pillars!',
+          '5G Core telemetry is crystal clear! Next stop Floor 20 — 3 Pillars on deck!',
         requiredPillars: ['infrastructure', 'networking'],
         bullseyeProductIds: ['vcf-telco', 'netops'],
         deckProductIds: [
@@ -254,6 +260,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“Signed! VCF Telco + DX NetOps give us carrier-grade visibility!”',
       },
       {
+        id: 'b-f20-drift-dem',
         floorNumber: 20,
         stepIndex: 2,
         label: 'Floor 20',
@@ -268,7 +275,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         seHint:
           'Whisper from SE Alex: Combine P1 Salt Security Automation + P2 DX NetOps + P3 AppNeta (or Automic)!',
         seTransitionTease:
-          'Zero drift and full ISP-to-cloud visibility! Floor 30 next — SLSA-3 open-source supply chain, RabbitMQ & API Gateway governance!',
+          'Zero drift and full ISP-to-cloud visibility! Floor 30 next — 3 Pillars incoming!',
         requiredPillars: ['infrastructure', 'networking', 'platform'],
         bullseyeProductIds: ['salt-security-automation', 'netops', 'appneta'],
         deckProductIds: [
@@ -289,6 +296,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“Salt auto-remediates drift while NetOps + AppNeta prove every hop!”',
       },
       {
+        id: 'b-f30-slsa-oss-apis',
         floorNumber: 30,
         stepIndex: 3,
         label: 'Floor 30',
@@ -303,7 +311,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         seHint:
           'Whisper from SE Alex: Combine P3 Automic + P4 TrueSource OSS (or TrueSource Messaging) + P5 Layer 7!',
         seTransitionTease:
-          'Supply chain locked at SLSA Level 3! Floor 40 next — Core Banking z/OS Mainframe meets Zero Trust & ATP!',
+          'Supply chain locked at SLSA Level 3! Floor 40 next — 4-Pillar enterprise compliance!',
         requiredPillars: ['platform', 'data-layer', 'security'],
         bullseyeProductIds: ['automic', 'truesource-oss', 'layer7'],
         deckProductIds: [
@@ -324,6 +332,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“Clean-room SLSA-3 OSS, automated workflows, and Layer 7 APIs locked in!”',
       },
       {
+        id: 'b-f40-zos-zero-trust',
         floorNumber: 40,
         stepIndex: 4,
         label: 'Floor 40',
@@ -338,7 +347,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         seHint:
           'Whisper from SE Alex: Pick 1 Mainframe MSD crate from P1 (Top Secret, SYSVIEW, or Mgmt for DB2) + P2 ATP + P4 DLP + P5 ZTNA (or PAM)!',
         seTransitionTease:
-          'Core banking z/OS secured end-to-end! Final stop Floor 50 Penthouse — unify Mainframe, Hybrid Cloud, Portfolio & Security across ALL 5 Pillars!',
+          'Core banking z/OS secured end-to-end! Final stop Floor 50 Penthouse — ALL 5 Pillars!',
         requiredPillars: ['infrastructure', 'networking', 'data-layer', 'security'],
         bullseyeProductIds: ['top-secret', 'atp', 'dlp', 'ztna'],
         deckProductIds: [
@@ -359,6 +368,7 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         successQuip: '“z/OS Top Secret, ATP, DLP & ZTNA certified for production!”',
       },
       {
+        id: 'b-f50-mainframe-penthouse',
         floorNumber: 50,
         stepIndex: 5,
         label: 'Floor 50 · Penthouse',
@@ -398,6 +408,392 @@ export const ELEVATOR_SCENARIO_SETS: ElevatorScenarioSet[] = [
         dealValueMillions: 50,
         failQuip: '“Hold the penthouse doors — one of the 5 Pillars is missing or duplicated!”',
         successQuip: '“UNANIMOUS PENTHOUSE DEAL! Mainframe to Cloud — $120M Club!”',
+      },
+    ],
+  },
+  {
+    id: 'cyber-hybrid',
+    label: 'Set C · Cyber Recovery, Hybrid AWS & API Defense',
+    subtitle: 'VLR, VMConAWS, Clarity, Edge SWG, ATP, TrueSource Data/Msg, PAM, ZTNA & Layer 7',
+    floors: [
+      {
+        id: 'c-f10-aws-burst-waf',
+        floorNumber: 10,
+        stepIndex: 1,
+        label: 'Floor 10',
+        title: 'Datacenter Exit & AWS Burst Without Refactoring (2 Pillars)',
+        executiveRole: 'VP of Cloud Infrastructure',
+        executiveProp: 'cloud-bill',
+        executiveShirtColor: 0x1d4ed8,
+        funnyQuote:
+          '“Our colo lease expires in 60 days! Migrate 800 vSphere VMs onto dedicated AWS bare-metal WITHOUT refactoring AND load-balance traffic globally with software WAF!”',
+        requirement:
+          'Combine 2 Pillars: Platform (VMConAWS) + Networking (Avi Load Balancer / vDefend).',
+        seHint:
+          'Whisper from SE Alex: Watch the pillars! Pick P3 VMConAWS (Platform) + P2 Avi Load Balancer (Networking)!',
+        seTransitionTease:
+          'Colo evacuated on schedule! Brace for Floor 20 — 3-Pillar Admin Access & Ransomware Drill!',
+        requiredPillars: ['networking', 'platform'],
+        bullseyeProductIds: ['avi', 'vmconaws'],
+        deckProductIds: [
+          'vmconaws',
+          'clarity',
+          'avi',
+          'vdefend',
+          'vcf-pais',
+          'vlr',
+          'truesource-data-services',
+          'dlp',
+          'ztna',
+          'layer7',
+        ],
+        durationSec: 28,
+        dealValueMillions: 10,
+        failQuip: '“We cannot rewrite 800 VMs in 60 days — we needed VMConAWS + Networking!”',
+        successQuip: '“Zero-refactor vMotion to VMConAWS fronted by Avi elastic WAF — brilliant!”',
+      },
+      {
+        id: 'c-f20-ransomware-pam',
+        floorNumber: 20,
+        stepIndex: 2,
+        label: 'Floor 20',
+        title: 'Ransomware Clean Room, NDR & Admin Vaulting (3 Pillars)',
+        executiveRole: 'VP of Cyber Resilience',
+        executiveProp: 'audit-shield',
+        executiveShirtColor: 0xbe185d,
+        funnyQuote:
+          '“Red-teamers phished a domain admin! We need immutable clean-room VM recovery, east-west IDS/NDR packet inspection, AND session-recorded credential vaulting!”',
+        requirement:
+          'Combine 3 Pillars: Infrastructure (VLR / HyperArmor) + Networking (ATP / vDefend) + Security (PAM).',
+        seHint:
+          'Whisper from SE Alex: Combine P1 VMware Live Recovery (VLR) + P2 ATP + P5 Symantec PAM!',
+        seTransitionTease:
+          'Red team stopped cold! Next stop Floor 30 — Payment Event Streams & Partner APIs!',
+        requiredPillars: ['infrastructure', 'networking', 'security'],
+        bullseyeProductIds: ['vlr', 'atp', 'pam'],
+        deckProductIds: [
+          'vlr',
+          'hyperarmor',
+          'atp',
+          'vdefend',
+          'pam',
+          'cbx',
+          'automic',
+          'tanzu-platform',
+          'dlp',
+          'truesource-oss',
+        ],
+        durationSec: 32,
+        dealValueMillions: 15,
+        failQuip: '“Privileged credentials or clean-room recovery is still exposed!”',
+        successQuip: '“VLR isolated clean room + ATP lateral NDR + PAM vaulting — ironclad!”',
+      },
+      {
+        id: 'c-f30-payments-rabbitmq-layer7',
+        floorNumber: 30,
+        stepIndex: 3,
+        label: 'Floor 30',
+        title: 'Real-Time Payment Queues, Postgres & Partner APIs (3 Pillars)',
+        executiveRole: 'VP of Digital Payments',
+        executiveProp: 'sticky-notes',
+        executiveShirtColor: 0x0f766e,
+        funnyQuote:
+          '“Black Friday traffic spikes 15×! Our payment microservices need Kubernetes app spaces, hardened RabbitMQ/Postgres SLAs, AND mTLS/OAuth partner API throttling!”',
+        requirement:
+          'Combine 3 Pillars: Platform (Tanzu Platform) + Data Layer (TrueSource Msg / Data Services) + Security (Layer 7).',
+        seHint:
+          'Whisper from SE Alex: Grab P3 Tanzu Platform + P4 TrueSource Msg Services (or Data Services) + P5 Layer 7!',
+        seTransitionTease:
+          '15× Black Friday peak handled without breaking a sweat! Floor 40 next — 4 Pillars!',
+        requiredPillars: ['platform', 'data-layer', 'security'],
+        bullseyeProductIds: ['tanzu-platform', 'truesource-msg-services', 'layer7'],
+        deckProductIds: [
+          'tanzu-platform',
+          'appneta',
+          'truesource-msg-services',
+          'truesource-data-services',
+          'layer7',
+          'ztna',
+          'avi',
+          'edge-swg',
+          'vcf-telco',
+          'sysview',
+        ],
+        durationSec: 32,
+        dealValueMillions: 20,
+        failQuip: '“Checkout queues backed up or unthrottled partner APIs knocked us offline!”',
+        successQuip: '“Tanzu + TrueSource Messaging + Layer 7 processed 90,000 TPS flawlessly!”',
+      },
+      {
+        id: 'c-f40-remote-workforce-dora',
+        floorNumber: 40,
+        stepIndex: 4,
+        label: 'Floor 40',
+        title: 'VPN Replacement, GenAI Prompt DLP & SaaS DEM (4 Pillars)',
+        executiveRole: 'Chief Digital Workplace Officer',
+        executiveProp: 'rogue-bot',
+        executiveShirtColor: 0x7c3aed,
+        funnyQuote:
+          '“Kill our legacy VPNs for 40,000 hybrid staff, inspect outbound web/GenAI traffic, stop source-code leaks in prompts, AND prove whether slowness is Wi-Fi or SaaS!”',
+        requirement:
+          'Combine 4 Pillars: Networking (Edge SWG) + Platform (AppNeta) + Data Layer (DLP) + Security (ZTNA).',
+        seHint:
+          'Whisper from SE Alex: No P1 Infrastructure needed here! Combine P2 Edge SWG + P3 AppNeta + P4 DLP + P5 ZTNA!',
+        seTransitionTease:
+          '40,000 hybrid workers secured VPN-free! Next stop Floor 50 Penthouse — ALL 5 Pillars!',
+        requiredPillars: ['networking', 'platform', 'data-layer', 'security'],
+        bullseyeProductIds: ['edge-swg', 'appneta', 'dlp', 'ztna'],
+        deckProductIds: [
+          'edge-swg',
+          'netops',
+          'appneta',
+          'clarity',
+          'dlp',
+          'truesource-spring',
+          'ztna',
+          'cbx',
+          'hyperarmor',
+          'vlr',
+        ],
+        durationSec: 36,
+        dealValueMillions: 25,
+        failQuip: '“Wait — someone still has a split-tunnel VPN or pasted code into a public LLM!”',
+        successQuip: '“ZTNA + Edge SWG + DLP + AppNeta — best-in-class hybrid workplace stack!”',
+      },
+      {
+        id: 'c-f50-dora-penthouse',
+        floorNumber: 50,
+        stepIndex: 5,
+        label: 'Floor 50 · Penthouse',
+        title: 'PENTHOUSE FINALE: DORA Regulated Cloud & Cyber ($50M)',
+        executiveRole: 'European Insurance Group CEO',
+        executiveProp: 'golden-crown',
+        executiveShirtColor: 0x1d1f33,
+        funnyQuote:
+          '“EU DORA regulators want one accountable architecture: ESX zero-day shield, lateral firewalling, value-stream portfolio governance, hardened DBaaS, AND unified XDR!”',
+        requirement:
+          'Combine ALL 5 Pillars simultaneously: 1× Infrastructure, 1× Networking, 1× Platform, 1× Data Layer, and 1× Security.',
+        seHint:
+          'Whisper from SE Alex: Hit all 5 Pillars: P1 HyperArmor (or VLR) + P2 vDefend + P3 Clarity + P4 TrueSource Data + P5 Symantec CBX!',
+        seTransitionTease:
+          'DORA BOARD SIGN-OFF COMPLETE! All 5 Broadcom ISG Pillars delivered in record time!',
+        requiredPillars: ['infrastructure', 'networking', 'platform', 'data-layer', 'security'],
+        bullseyeProductIds: [
+          'hyperarmor',
+          'vdefend',
+          'clarity',
+          'truesource-data-services',
+          'cbx',
+        ],
+        deckProductIds: [
+          'hyperarmor',
+          'vlr',
+          'vdefend',
+          'atp',
+          'clarity',
+          'automic',
+          'truesource-data-services',
+          'dlp',
+          'cbx',
+          'pam',
+        ],
+        durationSec: 42,
+        dealValueMillions: 50,
+        failQuip: '“Regulators rejected the submission — check that all 5 Pillars are covered!”',
+        successQuip: '“DORA-READY ACROSS ALL 5 PILLARS! $50M Penthouse agreement signed!”',
+      },
+    ],
+  },
+  {
+    id: 'devops-agentic',
+    label: 'Set D · z/OS DevOps, Db2 AIOps, Spring & Agentic AI',
+    subtitle: 'CA Endevor, Workload Automation, SYSVIEW, Db2, Clarity, Automic, Spring & AgentMinder',
+    floors: [
+      {
+        id: 'd-f10-zos-devops-release',
+        floorNumber: 10,
+        stepIndex: 1,
+        label: 'Floor 10',
+        title: 'Mainframe COBOL/Git CI/CD & Hybrid Orchestration (2 Pillars)',
+        executiveRole: 'VP of Core Engineering',
+        executiveProp: 'sticky-notes',
+        executiveShirtColor: 0xb91c1c,
+        funnyQuote:
+          '“Our young devs want Git-native z/OS COBOL pipelines AND synchronized releases across Mainframe CICS and distributed cloud apps without manual runbooks!”',
+        requirement:
+          'Combine 2 Pillars: Infrastructure Mainframe (CA Endevor / Workload Automation) + Platform (Automic / Clarity).',
+        seHint:
+          'Whisper from SE Alex: Pair P1 CA Endevor (or Workload Automation) with P3 Automic Automation!',
+        seTransitionTease:
+          'Mainframe & Cloud pipelines deploying in lockstep! Next up Floor 20 — 3 Pillars!',
+        requiredPillars: ['infrastructure', 'platform'],
+        bullseyeProductIds: ['ca-endevor', 'automic'],
+        deckProductIds: [
+          'ca-endevor',
+          'workload-automation',
+          'automic',
+          'clarity',
+          'netops',
+          'vdefend',
+          'truesource-spring',
+          'truesource-oss',
+          'pam',
+          'layer7',
+        ],
+        durationSec: 28,
+        dealValueMillions: 10,
+        failQuip: '“Mainframe changes and distributed cloud deployments are still out of sync!”',
+        successQuip: '“CA Endevor + Automic turned Friday-night mainframes into push-button CI/CD!”',
+      },
+      {
+        id: 'd-f20-batch-db2-spring',
+        floorNumber: 20,
+        stepIndex: 2,
+        label: 'Floor 20',
+        title: 'Nightly z/OS Batch SLAs, Spring Upgrades & Investment ROI (3 Pillars)',
+        executiveRole: 'COO of Retail Banking',
+        executiveProp: 'cloud-bill',
+        executiveShirtColor: 0x0369a1,
+        funnyQuote:
+          '“Nightly z/OS batch windows are slipping toward 8 AM market open, legacy Spring Boot CVEs block releases, AND the CFO wants live ROI tracking across 200 initiatives!”',
+        requirement:
+          'Combine 3 Pillars: Infrastructure Mainframe (Workload Automation / SYSVIEW) + Platform (Clarity) + Data Layer (TrueSource Spring).',
+        seHint:
+          'Whisper from SE Alex: Combine P1 Workload Automation + P3 Clarity + P4 TrueSource Spring!',
+        seTransitionTease:
+          'Batch finished 2 hours early and CFO loves Clarity! Floor 30 next — AI Agent Firewalling!',
+        requiredPillars: ['infrastructure', 'platform', 'data-layer'],
+        bullseyeProductIds: ['workload-automation', 'clarity', 'truesource-spring'],
+        deckProductIds: [
+          'workload-automation',
+          'sysview',
+          'clarity',
+          'tanzu-platform',
+          'truesource-spring',
+          'truesource-oss',
+          'netops',
+          'avi',
+          'pam',
+          'ztna',
+        ],
+        durationSec: 32,
+        dealValueMillions: 15,
+        failQuip: '“Batch SLAs, Spring CVEs, or portfolio ROI tracking is still missing!”',
+        successQuip: '“Workload Automation + Clarity + TrueSource Spring — COO & CFO both thrilled!”',
+      },
+      {
+        id: 'd-f30-mcp-agent-gateway',
+        floorNumber: 30,
+        stepIndex: 3,
+        label: 'Floor 30',
+        title: 'Autonomous AI Agents, East-West Traffic & Valkey Cache (3 Pillars)',
+        executiveRole: 'VP of AI Platform Security',
+        executiveProp: 'rogue-bot',
+        executiveShirtColor: 0x9333ea,
+        funnyQuote:
+          '“Autonomous LLM agents are querying internal Valkey/Postgres caches and hopping laterally across subnets without runtime policy guardrails!”',
+        requirement:
+          'Combine 3 Pillars: Networking (vDefend / ATP) + Data Layer (TrueSource Data Services) + Security (AgentMinder).',
+        seHint:
+          'Whisper from SE Alex: Combine P2 vDefend + P4 TrueSource Data Services + P5 AgentMinder!',
+        seTransitionTease:
+          'Every AI agent tool-call governed in real time! Floor 40 next — 4-Pillar Mainframe AIOps!',
+        requiredPillars: ['networking', 'data-layer', 'security'],
+        bullseyeProductIds: ['vdefend', 'truesource-data-services', 'agentminder'],
+        deckProductIds: [
+          'vdefend',
+          'atp',
+          'truesource-data-services',
+          'dlp',
+          'agentminder',
+          'layer7',
+          'vcf-pais',
+          'tanzu-platform',
+          'appneta',
+          'top-secret',
+        ],
+        durationSec: 32,
+        dealValueMillions: 20,
+        failQuip: '“Rogue agents are still traversing subnets and hitting databases unchecked!”',
+        successQuip: '“vDefend + TrueSource Data + AgentMinder locked down every MCP agent call!”',
+      },
+      {
+        id: 'd-f40-sysview-netops-pam',
+        floorNumber: 40,
+        stepIndex: 4,
+        label: 'Floor 40',
+        title: 'End-to-End Transaction Blame-Game Elimination (4 Pillars)',
+        executiveRole: 'Global Head of SRE & Production',
+        executiveProp: 'audit-shield',
+        executiveShirtColor: 0x15803d,
+        funnyQuote:
+          '“When mobile checkout lags, 4 teams point fingers! Give me real-time CICS/z/OS telemetry, multi-vendor WAN triage, user-to-cloud synthetic paths, AND break-glass admin PAM!”',
+        requirement:
+          'Combine 4 Pillars: Infrastructure (SYSVIEW) + Networking (DX NetOps) + Platform (AppNeta) + Security (PAM).',
+        seHint:
+          'Whisper from SE Alex: Skip Data Layer here! Combine P1 SYSVIEW + P2 DX NetOps + P3 AppNeta + P5 PAM!',
+        seTransitionTease:
+          'Mean-Time-To-Innocence down from 6 hours to 60 seconds! Penthouse Floor 50 awaits!',
+        requiredPillars: ['infrastructure', 'networking', 'platform', 'security'],
+        bullseyeProductIds: ['sysview', 'netops', 'appneta', 'pam'],
+        deckProductIds: [
+          'sysview',
+          'mgmt-db2',
+          'netops',
+          'avi',
+          'appneta',
+          'automic',
+          'pam',
+          'cbx',
+          'truesource-msg-services',
+          'dlp',
+        ],
+        durationSec: 36,
+        dealValueMillions: 25,
+        failQuip: '“The 3 AM finger-pointing incident bridge is still going — 1 of the 4 Pillars is missing!”',
+        successQuip: '“SYSVIEW + NetOps + AppNeta + PAM — zero blind spots from phone to mainframe!”',
+      },
+      {
+        id: 'd-f50-sovereign-telco-penthouse',
+        floorNumber: 50,
+        stepIndex: 5,
+        label: 'Floor 50 · Penthouse',
+        title: 'PENTHOUSE FINALE: Sovereign Telco & AI Cloud ($50M)',
+        executiveRole: 'European Telecom Group CEO',
+        executiveProp: 'golden-crown',
+        executiveShirtColor: 0x1d1f33,
+        funnyQuote:
+          '“Close our 5-year partnership: 5G carrier cloud, multi-cloud WAF/ADC, Kubernetes & AI developer platform, SLSA-3 OSS supply chain, AND carrier API gateway security!”',
+        requirement:
+          'Combine ALL 5 Pillars simultaneously: 1× Infrastructure, 1× Networking, 1× Platform, 1× Data Layer, and 1× Security.',
+        seHint:
+          'Whisper from SE Alex: All 5 Pillars for $50M: P1 VCF Telco (or VCF w/PAIS* — EMEA add-on) + P2 Avi + P3 Tanzu Platform + P4 TrueSource OSS + P5 Layer 7!',
+        seTransitionTease:
+          '5-YEAR STRATEGIC PARTNERSHIP SIGNED! Every Broadcom ISG Pillar shining at Floor 50!',
+        requiredPillars: ['infrastructure', 'networking', 'platform', 'data-layer', 'security'],
+        bullseyeProductIds: [
+          'vcf-telco',
+          'avi',
+          'tanzu-platform',
+          'truesource-oss',
+          'layer7',
+        ],
+        deckProductIds: [
+          'vcf-telco',
+          'vcf-pais',
+          'avi',
+          'netops',
+          'tanzu-platform',
+          'automic',
+          'truesource-oss',
+          'truesource-spring',
+          'layer7',
+          'agentminder',
+        ],
+        durationSec: 42,
+        dealValueMillions: 50,
+        failQuip: '“We need all 5 Broadcom ISG Pillars represented before signing a 5-year deal!”',
+        successQuip: '“5-YEAR $50M PENTHOUSE PARTNERSHIP SIGNED! Broadcom ISG end-to-end!”',
       },
     ],
   },

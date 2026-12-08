@@ -7,12 +7,18 @@ export interface StudioProgress {
   masteredPillars: PillarId[];
   bestElevatorScore: number;
   bestElevatorArr: number;
+  discoveredEasterEggs: string[];
+  certificateName: string;
+  certificateRole: string;
 }
 
 const DEFAULT_PROGRESS: StudioProgress = {
   masteredPillars: [],
   bestElevatorScore: 0,
   bestElevatorArr: 0,
+  discoveredEasterEggs: [],
+  certificateName: '',
+  certificateRole: 'Enterprise Account Executive · Broadcom ISG',
 };
 
 export function loadProgress(): StudioProgress {
@@ -24,6 +30,15 @@ export function loadProgress(): StudioProgress {
       masteredPillars: Array.isArray(parsed.masteredPillars) ? parsed.masteredPillars : [],
       bestElevatorScore: typeof parsed.bestElevatorScore === 'number' ? parsed.bestElevatorScore : 0,
       bestElevatorArr: typeof parsed.bestElevatorArr === 'number' ? parsed.bestElevatorArr : 0,
+      discoveredEasterEggs: Array.isArray(parsed.discoveredEasterEggs)
+        ? parsed.discoveredEasterEggs
+        : [],
+      certificateName:
+        typeof parsed.certificateName === 'string' ? parsed.certificateName : '',
+      certificateRole:
+        typeof parsed.certificateRole === 'string' && parsed.certificateRole.trim().length > 0
+          ? parsed.certificateRole
+          : DEFAULT_PROGRESS.certificateRole,
     };
   } catch {
     return DEFAULT_PROGRESS;
