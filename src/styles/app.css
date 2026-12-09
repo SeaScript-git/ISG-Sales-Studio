@@ -162,6 +162,7 @@ button {
 
 .topics-bar {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
   overflow-x: auto;
@@ -169,6 +170,13 @@ button {
   background: var(--bar);
   padding-block: 0 12px;
   padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 900px) {
+  .topics-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .topic-pill {
@@ -179,22 +187,23 @@ button {
   text-decoration: none;
   color: var(--pilltx);
   background: var(--pill);
-  padding: 7px 14px;
+  padding: 6px 12px;
   border-radius: 10px;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  border: 1px solid transparent;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .topic-pill:hover {
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .topic-pill[aria-current="page"] {
   background: var(--pillon);
   color: var(--pillontx);
+  border-color: var(--pillon);
   font-weight: 800;
 }
 
@@ -894,11 +903,6 @@ button {
   border: 1px solid var(--ln);
 }
 
-.belt-slots-grid {
-  display: grid;
-  gap: 10px;
-}
-
 .floor-ladder {
   display: flex;
   flex-wrap: wrap;
@@ -1226,12 +1230,6 @@ button {
   inline-size: 100%;
 }
 
-@media (max-width: 820px) {
-  .belt-slots-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 .hud-left-group,
 .hud-right-group {
   display: flex;
@@ -1294,61 +1292,6 @@ button {
   border-color: var(--acc);
 }
 
-.hud-bottom-dock {
-  position: absolute;
-  inset-block-end: 12px;
-  inset-inline: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 10px;
-  pointer-events: none;
-}
-
-.hud-bottom-dock > * {
-  pointer-events: auto;
-}
-
-.hud-action-card {
-  flex: 1;
-  min-inline-size: min(280px, 100%);
-  background: rgba(255, 255, 255, 0.94);
-  color: #1a1c2b;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(29, 31, 51, 0.16);
-  border-radius: 12px;
-  padding: 10px 14px;
-  box-shadow: var(--shadow-md);
-}
-
-:root[data-theme="dark"] .hud-action-card {
-  background: rgba(29, 33, 40, 0.94);
-  color: var(--fg);
-  border-color: var(--ln);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hud-action-card {
-    background: rgba(29, 33, 40, 0.94);
-    color: var(--fg);
-    border-color: var(--ln);
-  }
-}
-
-.hud-action-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 0.86rem;
-}
-
-.hud-station-actions {
-  display: grid;
-  gap: 7px;
-}
-
 /* Building Blocks Deck */
 .deck-filters {
   display: flex;
@@ -1387,23 +1330,13 @@ button {
   flex-direction: column;
   gap: 8px;
   box-shadow: var(--shadow-sm);
-  cursor: grab;
+  cursor: pointer;
   transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
 .block-card:hover {
   border-color: var(--acc);
   transform: translateY(-2px);
-}
-
-.block-card.highlighted {
-  border-color: var(--acc);
-  box-shadow: 0 0 0 2px var(--accs);
-}
-
-.block-card.placed {
-  background: var(--accs);
-  border-color: var(--acc);
 }
 
 .block-card-top {
@@ -1425,6 +1358,7 @@ button {
   color: var(--mu);
 }
 
+.block-card h3,
 .block-card h4 {
   margin: 0;
   font-size: 0.96rem;
@@ -1685,12 +1619,17 @@ button {
 
 .script-segment-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   font-size: 0.8rem;
   font-weight: 800;
   margin-bottom: 4px;
+}
+
+.script-segment-head > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .script-segment p {
@@ -1739,7 +1678,7 @@ dialog.studio-dialog::backdrop {
 }
 
 .portfolio-content-wrap {
-  padding: 20px clamp(16px, 3%, 34px) 128px;
+  padding: 20px clamp(16px, 3%, 34px) 48px;
   max-width: 1440px;
   margin-inline: auto;
 }
@@ -2579,36 +2518,36 @@ dialog.studio-dialog::backdrop {
   font-weight: 700;
 }
 
-/* Sticky Quick-Peek Spotlight Bar (fixed height so hover never shifts layout) */
-.quick-peek-bar {
-  position: sticky;
-  inset-block-end: 12px;
-  z-index: 20;
-  margin-top: 18px;
-  block-size: 98px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
+/* Non-overlapping Floating Quick-Peek Toast (renders only on hover/focus) */
+.quick-peek-toast {
+  position: fixed;
+  inset-block-end: 14px;
+  inset-inline-end: 20px;
+  z-index: 30;
+  max-inline-size: min(560px, calc(100vw - 32px));
   pointer-events: none;
-  padding: 10px 16px;
+  padding: 11px 16px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--ln);
   box-shadow: var(--shadow-md);
 }
 
-.quick-peek-idle {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.83rem;
-  color: var(--mu);
+@media (hover: none) {
+  .quick-peek-toast {
+    display: none;
+  }
 }
 
-.quick-peek-idle svg {
-  color: var(--acc);
-  flex: none;
+.inline-code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--paper-soft);
+  border: 1px solid var(--ln);
+  color: var(--fg);
 }
 
 .quick-peek-active {

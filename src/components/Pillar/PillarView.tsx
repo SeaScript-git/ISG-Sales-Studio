@@ -1,9 +1,22 @@
-import { useEffect } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { ArrowLeft, Building2, CheckCircle2, Info, Layers, Target } from 'lucide-react';
 import { getDivisionInfo, getPillarById } from '../../data/portfolioData';
 import { buildElevatorHref, buildPortfolioHref } from '../../logic/router';
 import type { PillarId, PortfolioProduct } from '../../types/isg';
 import { SeVideoPlayer } from './SeVideoPlayer';
+
+function renderInlineCode(text: string): ReactNode {
+  if (!text.includes('`')) return text;
+  return text.split(/(`[^`]+`)/g).map((part, idx) =>
+    part.startsWith('`') && part.endsWith('`') && part.length > 2 ? (
+      <code key={idx} className="inline-code">
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
 
 interface PillarViewProps {
   pillarId: PillarId;
@@ -51,11 +64,11 @@ function ProductCard({
         <span className="selected-product-badge">Selected from Portfolio Map</span>
       )}
 
-      <p style={{ margin: 0, fontSize: '0.9rem' }}>{product.summary}</p>
+      <p style={{ margin: 0, fontSize: '0.9rem' }}>{renderInlineCode(product.summary)}</p>
 
       <ul className="pain-list">
         {product.highlights.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>{renderInlineCode(item)}</li>
         ))}
       </ul>
 

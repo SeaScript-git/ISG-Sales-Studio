@@ -122,6 +122,36 @@ function normalizeForSpeech(text: string): string {
     .replace(/\bPAM\b/g, 'P A M')
     .replace(/\bSWG\b/g, 'S W G')
     .replace(/\bXDR\b/g, 'X D R')
+    .replace(/\bANS\b/g, 'A N S')
+    .replace(/\bAOD\b/g, 'A O D')
+    .replace(/\bTNZ\b/g, 'T N Z')
+    .replace(/\bIMS\b/g, 'I M S')
+    .replace(/\bESG\b/g, 'E S G')
+    .replace(/\bGSLB\b/g, 'G S L B')
+    .replace(/\bWAF\b/g, 'W A F')
+    .replace(/\bSGOS\b/g, 'S G O S')
+    .replace(/\bCICS\b/g, 'C I C S')
+    .replace(/\bJCL\b/g, 'J C L')
+    .replace(/\bMCP\b/g, 'M C P')
+    .replace(/\bOAuth\b/gi, 'O Auth')
+    .replace(/\bOIDC\b/g, 'O I D C')
+    .replace(/\bDORA\b/g, 'D O R A')
+    .replace(/\bNIS2\b/g, 'N I S 2')
+    .replace(/\bRBAC\b/g, 'R B A C')
+    .replace(/\bCI\/CD\b/gi, 'C I C D')
+    .replace(/\bSaaS\b/gi, 'Software as a Service')
+    .replace(/\bAPIs\b/g, 'A P Is')
+    .replace(/\bAPI\b/g, 'A P I')
+    .replace(/\bLLMs\b/g, 'L L Ms')
+    .replace(/\bLLM\b/g, 'L L M')
+    .replace(/\bGPUs\b/g, 'G P Us')
+    .replace(/\bGPU\b/g, 'G P U')
+    .replace(/\bXPUs\b/g, 'X P Us')
+    .replace(/\bXPU\b/g, 'X P U')
+    .replace(/\bTCO\b/g, 'T C O')
+    .replace(/\bROI\b/g, 'R O I')
+    .replace(/\bSLAs\b/g, 'S L As')
+    .replace(/\bSLA\b/g, 'S L A')
     .replace(/\bSLSA-3\b/gi, 'S L S A 3')
     .replace(/\bK8s\b/gi, 'Kubernetes')
     .replace(/\bESX\b/g, 'E S X')
@@ -240,8 +270,11 @@ export function SeVideoPlayer({ pillar, autoFocusVideo = false }: SeVideoPlayerP
   // If navigated directly with focusVideo=true, scroll video section into view
   useEffect(() => {
     if (!autoFocusVideo) return;
-    const el = document.getElementById('video');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById('video');
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 90);
+    return () => window.clearTimeout(timer);
   }, [autoFocusVideo, pillar.id]);
 
   const jumpToChapter = (chapter: VideoChapter, startPlaying = true) => {

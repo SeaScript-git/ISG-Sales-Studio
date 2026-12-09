@@ -51,6 +51,7 @@ interface ElevatorGameViewProps {
   bestElevatorScore: number;
   discoveredEasterEggs: string[];
   onDiscoverEasterEgg: (eggId: string) => boolean;
+  onElevatorProgress: (score: number, arrMillions: number) => void;
   onOpenCertificate: () => void;
   onElevatorCompleted: (summary: ElevatorSummaryData) => void;
   onPillarMastered: (pillarId: PillarId) => void;
@@ -91,6 +92,7 @@ export function ElevatorGameView({
   bestElevatorScore,
   discoveredEasterEggs,
   onDiscoverEasterEgg,
+  onElevatorProgress,
   onOpenCertificate,
   onElevatorCompleted,
   onPillarMastered,
@@ -192,10 +194,12 @@ export function ElevatorGameView({
     (eggId: string) => {
       const isNew = onDiscoverEasterEgg(eggId);
       if (isNew) {
-        setScore((prev) => prev + 50);
+        const nextScore = score + 50;
+        setScore(nextScore);
+        onElevatorProgress(nextScore, arrMillions);
       }
     },
-    [onDiscoverEasterEgg],
+    [onDiscoverEasterEgg, onElevatorProgress, score, arrMillions],
   );
 
   const handleAdvanceIntro = useCallback(() => {
@@ -211,40 +215,43 @@ export function ElevatorGameView({
     startFloorBoarding(0);
   }, [startFloorBoarding]);
 
-  // Countdown timer active only during 'playing'
+  // Pure countdown timer active only during 'playing'
   useEffect(() => {
     if (phase !== 'playing') return;
     const timer = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        const next = Math.max(0, prev - 0.25);
-        if (next > 0 && next <= 5 && Math.abs(next - Math.round(next)) < 0.01) {
-          playTick();
-        }
-        if (next <= 0) {
-          playConflict();
-          setStreak(1);
-          setLastResult({
-            outcome: 'conflict',
-            headline: 'Capsule Doors Closed!',
-            seMessage: `Time ran out before ${currentFloor.label}’s ${currentFloor.requiredPillars.length}-pillar pitch was closed.`,
-            executiveQuip: currentFloor.failQuip,
-            isBullseye: false,
-            basePoints: 0,
-            bullseyeBonus: 0,
-            speedBonus: 0,
-            totalPoints: 0,
-            dealValueAwarded: 0,
-            recommendedPillarId: currentFloor.requiredPillars[0],
-            missingPillars: currentFloor.requiredPillars,
-            wrongCardIds: [],
-          });
-          setPhase('conflict');
-        }
-        return next;
-      });
+      setSecondsLeft((prev) => Math.max(0, prev - 0.25));
     }, 250);
     return () => window.clearInterval(timer);
-  }, [phase, currentFloor]);
+  }, [phase]);
+
+  // Separate effect for countdown ticks & timeout conflict transition
+  useEffect(() => {
+    if (phase !== 'playing') return;
+    if (secondsLeft > 0 && secondsLeft <= 5 && Math.abs(secondsLeft - Math.round(secondsLeft)) < 0.01) {
+      playTick();
+      return;
+    }
+    if (secondsLeft <= 0) {
+      playConflict();
+      setStreak(1);
+      setLastResult({
+        outcome: 'conflict',
+        headline: 'Elevator Doors Closed!',
+        seMessage: `Time ran out before ${currentFloor.label}’s ${currentFloor.requiredPillars.length}-pillar pitch was closed.`,
+        executiveQuip: currentFloor.failQuip,
+        isBullseye: false,
+        basePoints: 0,
+        bullseyeBonus: 0,
+        speedBonus: 0,
+        totalPoints: 0,
+        dealValueAwarded: 0,
+        recommendedPillarId: currentFloor.requiredPillars[0],
+        missingPillars: currentFloor.requiredPillars,
+        wrongCardIds: [],
+      });
+      setPhase('conflict');
+    }
+  }, [phase, secondsLeft, currentFloor]);
 
   const toggleCard = useCallback(
     (cardId: string) => {
@@ -319,6 +326,7 @@ export function ElevatorGameView({
     setBullseyesHit(nextBullseyes);
 
     currentFloor.requiredPillars.forEach((pid) => onPillarMastered(pid));
+    onElevatorProgress(nextScore, nextArr);
 
     const callout = res.isBullseye
       ? fastCloseBonus > 0
@@ -369,6 +377,7 @@ export function ElevatorGameView({
     activeTrackLabel,
     emitFx,
     onPillarMastered,
+    onElevatorProgress,
     onElevatorCompleted,
   ]);
 
@@ -376,7 +385,12 @@ export function ElevatorGameView({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Enter') return;
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'BUTTON' || target.tagName === 'A')) return;
+      if (
+        target &&
+        (target.tagName === 'BUTTON' || target.tagName === 'A' || target.isContentEditable)
+      ) {
+        return;
+      }
 
       if (phase === 'intro') {
         e.preventDefault();
@@ -576,7 +590,7 @@ export function ElevatorGameView({
                       </span>
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </div>
-                    <h4>{product.name}</h4>
+                    <h3>{product.name}</h3>
                     <p>{product.tagline}</p>
                   </a>
                 );

@@ -72,7 +72,9 @@ export function HelpDialog({ open, onClose }: HelpDialogProps) {
         <li>
           <strong>Fresh Questions &amp; 5 Hidden Easter Eggs:</strong>{' '}
           <em>Dynamic Mix</em> draws non-repeating questions from a 20-scenario pool every ride —
-          and 5 secret Easter eggs are hidden inside the 3D cabin &amp; skyline!
+          plus 4 clickable Easter eggs hidden inside the 3D elevator &amp; skyline, and a 5th
+          secret 1964 Mainframe display mode (triple-click the overhead floor sign or type{' '}
+          <code>1964</code>).
         </li>
         <li>
           <strong>Print Your Wall Certificate:</strong> Open <strong>Certificate</strong> anytime
@@ -241,8 +243,7 @@ export function WallCertificateSheet({
 }: WallCertificateSheetProps) {
   const masteredSet = new Set(masteredPillars);
   const allMastered = masteredPillars.length >= PILLARS.length;
-  const effectiveArr = arrMillions > 0 ? arrMillions : allMastered ? 120 : masteredPillars.length * 20;
-  const rank = getElevatorRank(effectiveArr, allMastered);
+  const rank = getElevatorRank(arrMillions, allMastered);
 
   const displayName = recipientName.trim() || 'Broadcom ISG Portfolio Champion';
   const displayRole = recipientRole.trim() || 'Enterprise Account Executive · Broadcom ISG';
@@ -342,7 +343,7 @@ export function WallCertificateSheet({
           </div>
           <div className="wall-cert-stat">
             <span>PEAK ARR CLOSED</span>
-            <strong>${effectiveArr}M / $120M</strong>
+            <strong>${arrMillions}M / $120M</strong>
           </div>
           <div className="wall-cert-stat">
             <span>ELEVATOR HIGH SCORE</span>

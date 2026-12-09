@@ -20,7 +20,7 @@ import {
 import {
   ALL_PRODUCTS,
   DIVISIONS,
-  PAIS_EMEA_FOOTNOTE,
+  PAIS_EEA_FOOTNOTE,
   PILLAR_LAYER_META,
   SILICON_FOUNDATION,
   SLIDE_PILLAR_ORDER,
@@ -238,7 +238,10 @@ export function PortfolioMapView() {
                     role="tab"
                     aria-selected={viewMode === 'divisions'}
                     className={`view-switch-btn ${viewMode === 'divisions' ? 'active' : ''}`}
-                    onClick={() => setViewMode('divisions')}
+                    onClick={() => {
+                      setSelectedDivision(null);
+                      setViewMode('divisions');
+                    }}
                   >
                     <LayoutGrid size={15} aria-hidden="true" />
                     By Division (7 BUs)
@@ -250,7 +253,7 @@ export function PortfolioMapView() {
                   <input
                     type="search"
                     className="portfolio-search-input"
-                    placeholder="Search products, roles, divisions, or pitch cues..."
+                    placeholder="Search products, roles, or divisions..."
                     aria-label="Search Broadcom ISG products"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
@@ -450,7 +453,7 @@ export function PortfolioMapView() {
                             </div>
                             <p className="pais-footnote">
                               <Info size={13} aria-hidden="true" />
-                              <span>{PAIS_EMEA_FOOTNOTE}</span>
+                              <span>{PAIS_EEA_FOOTNOTE}</span>
                             </p>
                           </div>
 
@@ -583,7 +586,7 @@ export function PortfolioMapView() {
                     {div.code === 'VCF' && (
                       <p className="pais-footnote">
                         <Info size={13} aria-hidden="true" />
-                        <span>{PAIS_EMEA_FOOTNOTE}</span>
+                        <span>{PAIS_EEA_FOOTNOTE}</span>
                       </p>
                     )}
                   </article>
@@ -592,9 +595,9 @@ export function PortfolioMapView() {
             </div>
           )}
 
-          {/* Sticky Quick-Peek Spotlight Bar */}
-          <div className="quick-peek-bar" aria-live="polite">
-            {previewProduct && previewDivision && previewPillar ? (
+          {/* Non-overlapping Floating Quick-Peek Toast (only visible while hovering/focusing a product) */}
+          {previewProduct && previewDivision && previewPillar && (
+            <div className="quick-peek-toast" aria-live="polite">
               <div className="quick-peek-active">
                 <div className="quick-peek-badges">
                   <span
@@ -618,17 +621,8 @@ export function PortfolioMapView() {
                   <p className="quick-peek-licensing">{previewProduct.licensingNote}</p>
                 )}
               </div>
-            ) : (
-              <div className="quick-peek-idle">
-                <Sparkles size={16} aria-hidden="true" />
-                <span>
-                  Showing <strong>{matchCount}</strong> of {ALL_PRODUCTS.length} products · Hover
-                  or focus any product card for an instant sales briefing, or click to open its full
-                  Pillar breakdown &amp; SE Explainer Video.
-                </span>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
         </section>
       </div>
     </>

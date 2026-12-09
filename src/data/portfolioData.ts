@@ -28,7 +28,7 @@ export const DIVISIONS: DivisionInfo[] = [
   {
     code: 'VCF',
     name: 'VMware Cloud Foundation',
-    description: 'Private cloud stack, hybrid AWS cloud, telco cloud, SecOps automation & cyber recovery',
+    description: 'Private cloud stack, hybrid AWS cloud, telco cloud, VMware Salt, HyperArmor ESX protection & cyber recovery',
     bgHex: '#dbeafe',
     borderHex: '#2563eb',
     textHex: '#1e3a8a',
@@ -59,7 +59,7 @@ export const DIVISIONS: DivisionInfo[] = [
   },
   {
     code: 'IMS',
-    name: 'Identity, API & AI Governance',
+    name: 'Identity Management Security',
     description: 'Agentic AI runtime control (AgentMinder), Privileged Access Management & Layer7 API security',
     bgHex: '#f1f5f9',
     borderHex: '#475569',
@@ -76,7 +76,7 @@ export const DIVISIONS: DivisionInfo[] = [
   {
     code: 'ESG',
     name: 'Enterprise Security Group',
-    description: 'Symantec ZTNA, DLP, Edge SWG, CBX XDR & HyperArmor ESX hypervisor protection',
+    description: 'Symantec ZTNA, DLP, Edge SWG & CBX (Carbon Black XDR)',
     bgHex: '#f8d7e8',
     borderHex: '#a61e4d',
     textHex: '#500724',
@@ -90,8 +90,8 @@ export const SILICON_FOUNDATION = {
     'Broadcom’s Infrastructure Software Group runs atop industry-leading custom AI accelerators, high-radix Ethernet switching silicon, and high-speed storage/PCIe connectivity — giving enterprise private clouds hardware-to-software performance and resilience.',
 };
 
-export const PAIS_EMEA_FOOTNOTE =
-  '*EMEA Commercial Note: Private AI Services (PAIS) is not part of the standard VCF subscription in EMEA — it is licensed as a separate add-on.';
+export const PAIS_EEA_FOOTNOTE =
+  '*EEA Commercial Note: In EEA countries, Private AI Services (PAIS) is not part of the standard VCF subscription — it is licensed as a separate add-on.';
 
 export const PILLARS: PillarData[] = [
   {
@@ -103,10 +103,10 @@ export const PILLARS: PillarData[] = [
     heroGradient: 'linear-gradient(125deg, #101826 5%, #1d4ed8 115%)',
     eyebrow: 'Pillar 01 · Private Cloud & Mainframe Software',
     subtitle:
-      'Sovereign private cloud & Private AI (VCF w/PAIS* — EMEA add-on), carrier Telco cloud, Salt SecOps automation, HyperArmor ESX protection & Live Recovery — united with 5 core z/OS Mainframe solutions.',
-    tags: ['VCF (w/PAIS*)', 'HyperArmor', 'VLR', 'Salt SecOps', 'z/OS Mainframe (MSD)'],
+      'Sovereign private cloud & Private AI (VCF w/PAIS* — EEA countries add-on), carrier Telco cloud, VMware Salt, HyperArmor ESX protection & Live Recovery — united with 5 core z/OS Mainframe solutions.',
+    tags: ['VCF (w/PAIS*)', 'HyperArmor', 'VLR', 'VMware Salt', 'z/OS Mainframe (MSD)'],
     overviewIntro:
-      'Broadcom’s Infrastructure pillar spans both Open Systems (VMware Cloud Foundation, HyperArmor, and Live Recovery) and the Mainframe Software Division (Db2, SYSVIEW, Workload Automation, CA Endevor, and Top Secret) so enterprises modernize private clouds without abandoning z/OS resilience.',
+      'Broadcom’s Infrastructure pillar spans both Private Cloud (VMware Cloud Foundation, VMware Salt, HyperArmor, and Live Recovery) and the Mainframe Software Division (Db2, SYSVIEW, Workload Automation, CA Endevor, and Top Secret) so enterprises modernize private clouds without abandoning z/OS resilience.',
     products: [
       {
         id: 'vcf-pais',
@@ -116,21 +116,21 @@ export const PILLARS: PillarData[] = [
         slideLabel: 'VCF (w/PAIS*)',
         name: 'VMware Cloud Foundation (w/ Private AI Services*)',
         shortName: 'VCF (w/PAIS*)',
-        category: 'Open · Private Cloud & Private AI',
-        tagline: 'Full-stack private cloud with Private AI Services (PAIS* — separate add-on in EMEA) for on-prem LLMs & GPUs',
+        category: 'Private Cloud · Private Cloud & Private AI',
+        tagline: 'Full-stack private cloud with Private AI Services (PAIS* — separate add-on in EEA countries) for on-prem LLMs & GPUs',
         summary:
-          'Broadcom’s flagship integrated private cloud stack combining compute (vSphere), storage (vSAN), networking (NSX), and Cloud Operations/Automation — expandable with Private AI Services (PAIS*) for GPU pooling, multi-tenant LLM serving, and confidential AI. In EMEA, PAIS is not part of the regular VCF subscription and is licensed as a separate add-on.',
+          'Broadcom’s flagship integrated private cloud stack combining compute (vSphere), storage (vSAN), networking (NSX), and Cloud Operations/Automation — expandable with Private AI Services (PAIS*) for GPU pooling, multi-tenant LLM serving, and confidential AI. In EEA countries, PAIS is not part of the regular VCF subscription and is licensed as a separate add-on.',
         highlights: [
           'Unifies compute, storage, network, and lifecycle management under one predictable TCO model',
           'PAIS* runs LLMs and agentic AI locally with GPU pooling and Artifact Mirroring (`vcf pais amt`)',
           'Supports confidential computing so sensitive corporate IP never leaves the customer data center',
-          'EMEA Licensing: Private AI Services (PAIS) is not included in the standard VCF subscription in EMEA and must be quoted as an add-on',
+          'EEA Licensing: In EEA countries, Private AI Services (PAIS) is not included in the standard VCF subscription and must be quoted as an add-on',
         ],
         businessImpact:
           'Curbs spiraling public cloud bills while giving teams a sovereign, turn-key Private AI cloud.',
         whenToPitch:
-          'Pitch when CIOs complain about runaway public cloud costs or want on-prem GenAI/GPU pooling — in EMEA, always quote PAIS as a separate VCF add-on.',
-        licensingNote: PAIS_EMEA_FOOTNOTE,
+          'Pitch when CIOs complain about runaway public cloud costs or want on-prem GenAI/GPU pooling — in EEA countries, always quote PAIS as a separate VCF add-on.',
+        licensingNote: PAIS_EEA_FOOTNOTE,
       },
       {
         id: 'vcf-telco',
@@ -160,14 +160,14 @@ export const PILLARS: PillarData[] = [
         division: 'VCF',
         subGroup: 'open',
         slideLabel: 'SALT SECURITY AUTOMATION',
-        name: 'VMware Salt Security Automation',
-        shortName: 'Salt SecOps',
-        category: 'Open · Continuous Compliance & Drift Remediation',
+        name: 'VMware Salt (VCF Operations & ACC)',
+        shortName: 'VMware Salt',
+        category: 'Private Cloud · Continuous Compliance & Drift Remediation',
         tagline: 'Embedded Salt RaaS & minions enforcing CIS hardening, CVE scans & programmatic auto-remediation',
         summary:
-          'Built directly into VCF Operations and VCF Management clusters (`salt-raas`), Salt Security Automation replaces manual configuration audits with continuous, event-driven security posture enforcement across vCenter, NSX, SDDC Manager, and guest OS fleets.',
+          'Official Broadcom engine VMware Salt (not to be confused with third-party Salt Security): built directly into VCF Operations (`salt-raas`) and powering the VMware Advanced Cyber Compliance (ACC) add-on to enforce continuous, event-driven security posture across vCenter, NSX, SDDC Manager, and guest OS fleets.',
         highlights: [
-          'Evaluates infrastructure continuously against CIS benchmarks and CVE advisories',
+          'Evaluates infrastructure continuously against CIS benchmarks, DISA STIGs & CVE advisories',
           'Programmatic `/raas/rpc` API lets SecOps push custom hardening states and auto-remediate drift',
           'Powers the VMware Advanced Cyber Compliance (ACC) add-on to slash compliance MTTR',
         ],
@@ -179,15 +179,15 @@ export const PILLARS: PillarData[] = [
       {
         id: 'hyperarmor',
         pillarId: 'infrastructure',
-        division: 'ESG',
+        division: 'VCF',
         subGroup: 'open',
         slideLabel: 'HYPERARMOR',
-        name: 'VMware / Broadcom HyperArmor',
+        name: 'VMware HyperArmor',
         shortName: 'HyperArmor',
-        category: 'Open · Hypervisor Zero-Day & Credential Shield',
+        category: 'Private Cloud · Hypervisor Zero-Day & Credential Shield',
         tagline: 'Proactive ESX hypervisor defense with rebootless virtual patching & SSH MFA controls',
         summary:
-          'Introduced by Broadcom as a purpose-built security shield for the VMware ESX hypervisor layer. Mitigates AI-accelerated ransomware and hypervisor attacks targeting unpatched vulnerabilities or stolen root credentials.',
+          'Part of Broadcom’s VMware Cloud Foundation (VCF) Division, VMware HyperArmor is a purpose-built security shield for the ESX 8.x+ hypervisor layer. Mitigates AI-accelerated ransomware and hypervisor attacks targeting unpatched vulnerabilities or stolen root credentials.',
         highlights: [
           'Host-layer virtual patching neutralizes CVEs immediately without waiting for maintenance reboots',
           'Strict execution controls and mandatory MFA for SSH stop lateral root-credential abuse',
@@ -253,7 +253,7 @@ export const PILLARS: PillarData[] = [
         category: 'Mainframe · Real-Time z/OS Observability',
         tagline: 'Deep real-time z/OS monitoring across CICS, IMS, TCP/IP & Db2 with automated alerts',
         summary:
-          'Industry-leading real-time performance management solution for z/OS and its subsystems (CICS, IMS, MQ, TCP/IP, Db2). Delivers unified visibility, exception tracking, historical baselines, and Insight Query Language (IQL) diagnostics.',
+          'Industry-leading real-time performance management solution for z/OS and its subsystems (CICS, IMS, MQ, TCP/IP, Db2). Delivers unified visibility, exception tracking, historical baselines, and real-time threshold alerting (with Insight Query Language / IQL provided by SYSVIEW Performance Management Option for Db2).',
         highlights: [
           'Instant root-cause isolation across z/OS LPARs, CICS regions, and network stacks',
           'Automated threshold alerts and historical trend analysis prevent SLA breaches',
@@ -348,23 +348,23 @@ export const PILLARS: PillarData[] = [
         ],
         diagramNodes: ['VCF Open Stack', 'Mainframe (MSD)', 'Broadcom Silicon'],
         script:
-          'Welcome to Pillar 1 — Infrastructure, spanning both Open Systems and Mainframe! On the Open side, enterprises fight spiraling public cloud bills, hypervisor threats, and ransomware. On the Mainframe side, core banking and ERP run on z/OS. Broadcom ISG covers all 10 infrastructure products under one strategic roof.',
+          'Welcome to Pillar 1 — Infrastructure, spanning both Private Cloud and Mainframe! On the Private Cloud side, enterprises fight spiraling public cloud bills, hypervisor threats, and ransomware. On the Mainframe side, core banking and ERP run on z/OS. Broadcom ISG covers all 10 infrastructure products under one strategic roof.',
       },
       {
         id: 'infra-c2',
-        title: '2. VCF (w/PAIS*), Telco, Salt, HyperArmor & VLR',
+        title: '2. VCF (w/PAIS*), Telco, VMware Salt, HyperArmor & VLR',
         startSec: 40,
         endSec: 90,
         visualType: 'product-a',
-        badge: 'Open Infrastructure (5)',
+        badge: 'Private Cloud Infrastructure (5)',
         visualBullets: [
-          'VCF (w/PAIS*) delivers full-stack Private Cloud + Private AI GPU services (EMEA: PAIS is a separate add-on, not in standard VCF)',
-          'VCF Telco powers 5G Core & Edge; Salt Security Automation fixes CIS/CVE drift',
-          'HyperArmor shields ESX hosts (virtual patching/SSH MFA) + VLR clean-room recovery',
+          'VCF (w/PAIS*) delivers full-stack Private Cloud + Private AI GPU services (EEA countries: PAIS is a separate add-on)',
+          'VCF Telco powers 5G Core & Edge; VMware Salt (VCF Operations & ACC) fixes CIS/CVE drift',
+          'HyperArmor (VCF Division) shields ESX hosts (virtual patching/SSH MFA) + VLR clean-room recovery',
         ],
-        diagramNodes: ['VCF w/PAIS*', 'Salt SecOps', 'HyperArmor & VLR'],
+        diagramNodes: ['VCF w/PAIS*', 'VMware Salt', 'HyperArmor & VLR'],
         script:
-          'Let us walk through the 5 Open products: VCF with PAIS gives customers a unified private cloud plus on-prem Private AI Services — important EMEA note: Private AI Services (PAIS) is not part of the regular VCF subscription in EMEA, so always quote it as a separate add-on. VCF Telco brings carrier-grade 5G reliability. Salt Security Automation enforces CIS compliance via API, HyperArmor protects the ESX hypervisor without reboots, and VMware Live Recovery (VLR) validates backups in an isolated clean room.',
+          'Let us walk through the 5 Private Cloud infrastructure products: VCF with PAIS gives customers a unified private cloud plus on-prem Private AI Services — important commercial note: in EEA countries, Private AI Services (PAIS) is not part of the regular VCF subscription, so always quote it as a separate add-on. VCF Telco brings carrier-grade 5G reliability. VMware Salt powers VCF Operations and Advanced Cyber Compliance via API, VMware HyperArmor protects the ESX hypervisor without reboots, and VMware Live Recovery (VLR) validates backups in an isolated clean room.',
       },
       {
         id: 'infra-c3',
@@ -380,7 +380,7 @@ export const PILLARS: PillarData[] = [
         ],
         diagramNodes: ['Mgmt for DB2 & SYSVIEW', 'Workload Auto & Endevor', 'Top Secret'],
         script:
-          'Now the 5 crimson Mainframe solutions: Management for DB2 optimizes and protects core z/OS databases, while SYSVIEW pinpoints performance bottlenecks across CICS, IMS, and Db2 in real time. Workload Automation orchestrates batch SLAs, CA Endevor automates z/OS code promotions, and Top Secret locks down access with least-privilege controls.',
+          'Now the 5 Mainframe Software Division (MSD) solutions: Management for DB2 optimizes and protects core z/OS databases, while SYSVIEW pinpoints performance bottlenecks across CICS, IMS, and Db2 in real time. Workload Automation orchestrates batch SLAs, CA Endevor automates z/OS code promotions, and Top Secret locks down access with least-privilege controls.',
       },
       {
         id: 'infra-c4',
@@ -390,13 +390,13 @@ export const PILLARS: PillarData[] = [
         visualType: 'case-solution',
         badge: 'Elevator Pitch Tip',
         visualBullets: [
-          'Private AI & Cloud TCO questions? Reach for VCF (w/PAIS* — remember: PAIS is an add-on in EMEA) or VCF Telco',
-          'Hypervisor / Compliance / Ransomware? Pick HyperArmor, Salt SecOps, or VLR',
+          'Private AI & Cloud TCO questions? Reach for VCF (w/PAIS* — add-on in EEA countries) or VCF Telco',
+          'Hypervisor / Compliance / Ransomware? Pick HyperArmor, VMware Salt, or VLR',
           'Mainframe Db2, monitoring, batch, DevOps, or access? Pick the matching MSD crate!',
         ],
         diagramNodes: ['VCF / HyperArmor / VLR', 'MSD Mainframe Suite', '3D Elevator Ready'],
         script:
-          'When you step into the 3D Elevator, remember how Infrastructure pairs with other pillars — and keep in mind that in EMEA, Private AI Services (PAIS) is licensed as a separate VCF add-on: VCF w/PAIS or HyperArmor often pair with vDefend or Tanzu Platform, while SYSVIEW and Top Secret shine in compliance pitches alongside ATP, DLP, and ZTNA. Head back to the Portfolio Map or launch the Elevator!',
+          'When you step into the 3D Elevator, remember how Infrastructure pairs with other pillars — and keep in mind that in EEA countries, Private AI Services (PAIS) is licensed as a separate VCF add-on: VCF w/PAIS or HyperArmor often pair with vDefend or Tanzu Platform, while SYSVIEW and Top Secret shine in compliance pitches alongside ATP, DLP, and ZTNA. Head back to the Portfolio Map or launch the Elevator!',
       },
     ],
   },
@@ -818,12 +818,12 @@ export const PILLARS: PillarData[] = [
         pillarId: 'data-layer',
         division: 'TNZ',
         slideLabel: 'TRUESOURCE OSS',
-        name: 'Broadcom TrueSource OSS (Trusted Artifacts)',
-        shortName: 'TrueSource OSS',
+        name: 'Broadcom TrueSource Trusted Artifacts',
+        shortName: 'TrueSource Artifacts',
         category: 'TNZ · SLSA-3 Open Source Supply Chain',
         tagline: 'Clean-room SLSA Level 3 Java/Python/npm libraries & hardened Bitnami Secure containers',
         summary:
-          'Eliminates public-repo supply chain poisoning by providing a private, clean-room catalog of thousands of pre-built Java, Python, and Node.js libraries plus hardened Bitnami Secure container images and Helm charts.',
+          'Officially named Broadcom TrueSource Trusted Artifacts (shown as TrueSource OSS on the portfolio slide), eliminating public-repo supply chain poisoning via a private, clean-room catalog of thousands of pre-built Java, Python, and Node.js libraries plus Bitnami Secure container images and Helm charts.',
         highlights: [
           'Built in a clean-room factory with SLSA Level 3 provenance, cryptographic signing & SBOMs',
           'Covers transitive dependencies automatically so poisoned upstream packages never enter CI/CD',
@@ -841,10 +841,10 @@ export const PILLARS: PillarData[] = [
         slideLabel: 'TRUESOURCE DATA SERVICES',
         name: 'Broadcom TrueSource Data Services',
         shortName: 'TrueSource Data',
-        category: 'TNZ · Hardened DBaaS (Postgres, MySQL, Valkey)',
-        tagline: 'SLSA-3 & FIPS 140-3 PostgreSQL, MySQL & Valkey automated via Kubernetes & VCF DSM',
+        category: 'TNZ · Hardened DBaaS (Postgres, MySQL, Valkey, RabbitMQ)',
+        tagline: 'SLSA-3 & FIPS 140-3 PostgreSQL, MySQL, Valkey & RabbitMQ automated via Kubernetes & VCF DSM',
         summary:
-          'Commercially supported, clean-room compiled distributions of PostgreSQL, MySQL, and Valkey with 24/7 engineering support and automated Day-0 to Day-N lifecycle via Kubernetes Operators and VMware Data Services Manager (DSM).',
+          'Commercially supported, clean-room compiled distributions of PostgreSQL, MySQL, Valkey, and RabbitMQ with 24/7 engineering support and automated Day-0 to Day-N lifecycle via Kubernetes Operators and VMware Data Services Manager (DSM).',
         highlights: [
           'Self-service DBaaS provisioning, automated backups, HA failover & patching on VCF/K8s',
           'Enforces SLSA Level 3 builds, signed SBOMs, and FIPS 140-3 cryptography out of the box',
@@ -860,12 +860,12 @@ export const PILLARS: PillarData[] = [
         pillarId: 'data-layer',
         division: 'TNZ',
         slideLabel: 'TRUESOURCE MSG SERVICES',
-        name: 'Broadcom TrueSource Messaging Services',
+        name: 'Broadcom TrueSource Data Services — Messaging (RabbitMQ)',
         shortName: 'TrueSource Messaging',
-        category: 'TNZ · Hardened Enterprise RabbitMQ & Streaming',
-        tagline: 'Commercially backed, supply-chain-hardened RabbitMQ & event streaming with automated HA',
+        category: 'TNZ · Hardened Enterprise RabbitMQ (TrueSource Data Services)',
+        tagline: 'Commercially backed, supply-chain-hardened RabbitMQ & event streaming packaged under TrueSource Data Services',
         summary:
-          'Enterprise-hardened distribution of RabbitMQ and high-scale messaging services integrated with Spring AMQP / Cloud Stream. Ensures ultra-reliable asynchronous event streaming with clean-room supply-chain security.',
+          'Part of Broadcom’s official TrueSource Data Services family (broken out separately on the portfolio slide as TrueSource Msg Services): enterprise-hardened RabbitMQ and high-scale messaging integrated with Spring AMQP / Cloud Stream and clean-room SLSA-3 security.',
         highlights: [
           'Automated provisioning, quorum queues, and high-availability scaling on Kubernetes & VCF',
           'SLSA Level 3 clean-room artifacts with rapid CVE patching and 24/7 upstream expert support',
@@ -1033,7 +1033,7 @@ export const PILLARS: PillarData[] = [
         category: 'IMS · Enterprise API Gateway & Security',
         tagline: 'Zero Trust API gateway enforcing OAuth/OIDC, threat mediation, throttling & governance',
         summary:
-          'Broadcom’s flagship enterprise API gateway and management platform protecting microservices, mobile, B2B, and AI-facing APIs across hybrid and multi-cloud environments.',
+          'Broadcom’s flagship enterprise API gateway and management platform protecting microservices, mobile, B2B, and AI-facing APIs across hybrid and multi-cloud environments — aligned with Broadcom’s API security & IMS identity foundation.',
         highlights: [
           'Validates OAuth/OIDC tokens, enforces fine-grained rate limiting & prevents API abuse',
           'Transforms and mediates legacy SOAP/REST payloads cleanly for modern consumers',
@@ -1070,16 +1070,16 @@ export const PILLARS: PillarData[] = [
         pillarId: 'security',
         division: 'ESG',
         slideLabel: 'CBX',
-        name: 'Symantec CBX (Cloud-Based XDR)',
+        name: 'Symantec CBX (Carbon Black XDR)',
         shortName: 'Symantec CBX',
-        category: 'ESG · Converged XDR & Tool Consolidation',
-        tagline: 'Unifies endpoint, Edge SWG, ZTNA, CASB & DLP telemetry under one XDR console',
+        category: 'ESG · Carbon Black EDR + Symantec Converged XDR',
+        tagline: 'Converges Carbon Black EDR & Threat Tracer with Symantec Edge SWG, ZTNA, CASB & DLP under one XDR console',
         summary:
-          'Broadcom’s converged Extended Detection and Response (XDR) platform natively correlating security telemetry across Symantec Endpoint, Edge SWG, ZTNA, CASB, Web Isolation, and DLP under one management plane.',
+          'Broadcom’s flagship Carbon Black XDR platform (CBX) uniting Carbon Black EDR and Threat Tracer with Symantec Endpoint, Edge SWG, ZTNA, CASB, Web Isolation, and DLP telemetry under one unified management plane.',
         highlights: [
-          'Consolidates fragmented point tools into a single lightweight agent and unified console',
-          'Cross-domain telemetry correlation shrinks alert noise and lowers third-party SIEM ingestion costs',
-          'Accelerates SOC threat hunting and automated response across endpoint, web & data',
+          'Combines Carbon Black EDR & Threat Tracer with Symantec network, web & data telemetry',
+          'Cross-domain XDR correlation shrinks alert noise and lowers third-party SIEM ingestion costs',
+          'Consolidates fragmented point tools to accelerate SOC threat hunting & automated response',
         ],
         businessImpact:
           'Ends security tool sprawl, cuts licensing/SIEM bills, and speeds up incident containment.',
@@ -1124,19 +1124,19 @@ export const PILLARS: PillarData[] = [
       },
       {
         id: 'sec-c3',
-        title: '3. Symantec ZTNA & CBX (ESG)',
+        title: '3. Symantec ZTNA & CBX (Carbon Black XDR)',
         startSec: 88,
         endSec: 134,
         visualType: 'product-b',
-        badge: 'Symantec Zero Trust & XDR (2)',
+        badge: 'Symantec Zero Trust & Carbon Black XDR',
         visualBullets: [
           'ZTNA replaces legacy VPNs with continuous identity & device-posture app access',
-          'CBX unifies endpoint, web, ZTNA, CASB & DLP telemetry into converged XDR',
+          'CBX (Carbon Black XDR) unites Carbon Black EDR with Symantec web, ZTNA, CASB & DLP',
           'Reduces tool sprawl and third-party SIEM costs dramatically',
         ],
-        diagramNodes: ['Symantec ZTNA', 'Inline DLP', 'CBX XDR'],
+        diagramNodes: ['Symantec ZTNA', 'Inline DLP', 'CBX (Carbon Black XDR)'],
         script:
-          'Completing Security are Symantec ZTNA and CBX. ZTNA replaces wide-open corporate VPNs with strict per-app Zero Trust access that pairs inline with DLP. And CBX correlates endpoint, web, network, and data telemetry into one unified XDR platform — shutting down tool sprawl.',
+          'Completing Security are Symantec ZTNA and CBX — Carbon Black XDR. ZTNA replaces wide-open corporate VPNs with strict per-app Zero Trust access that pairs inline with DLP. And CBX converges Carbon Black EDR and Threat Tracer with Symantec endpoint, web, network, and data telemetry into one unified XDR platform — shutting down tool sprawl.',
       },
       {
         id: 'sec-c4',
@@ -1219,7 +1219,7 @@ export const SOLUTION_LENSES: SolutionLens[] = [
     buyer: 'CIO / Chief AI Officer',
     accentHex: '#2563eb',
     pitchSummary:
-      'Run private LLMs on-prem with GPU pooling on VCF (w/PAIS* — licensed as a separate add-on in EMEA, not part of standard VCF), deploy AI apps on Tanzu & hardened TrueSource Data, inspect lateral flows with vDefend, block IP leaks via DLP, and govern autonomous agents with AgentMinder.',
+      'Run private LLMs on-prem with GPU pooling on VCF (w/PAIS* — separate add-on in EEA countries, not part of standard VCF), deploy AI apps on Tanzu & hardened TrueSource Data, inspect lateral flows with vDefend, block IP leaks via DLP, and govern autonomous agents with AgentMinder.',
     productIds: [
       'vcf-pais',
       'vdefend',

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
 import { HeaderBar } from './components/Layout/HeaderBar';
 import { Sidebar } from './components/Layout/Sidebar';
@@ -28,7 +28,10 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
     parseHashRoute(window.location.hash),
   );
+  const mainPaneRef = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState<StudioProgress>(() => loadProgress());
+  const discoveredEggsRef = useRef<string[]>(progress.discoveredEasterEggs);
+  discoveredEggsRef.current = progress.discoveredEasterEggs;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [certOpen, setCertOpen] = useState(false);
@@ -48,6 +51,15 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  // Reset main-pane scroll on navigation unless deep-linking to a video or product card
+  useEffect(() => {
+    const keepTargetScroll =
+      route.view === 'pillar' && (route.focusVideo || Boolean(route.productId));
+    if (!keepTargetScroll) {
+      mainPaneRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [route]);
 
   useEffect(() => {
     if (route.view === 'portfolio') {
@@ -82,19 +94,36 @@ export default function App() {
   }, []);
 
   const handleDiscoverEasterEgg = useCallback((eggId: string): boolean => {
-    let wasNew = false;
+    if (discoveredEggsRef.current.includes(eggId)) return false;
+    const nextEggs = [...discoveredEggsRef.current, eggId];
+    discoveredEggsRef.current = nextEggs;
     setProgress((prev) => {
-      if (prev.discoveredEasterEggs.includes(eggId)) return prev;
-      wasNew = true;
       const updated: StudioProgress = {
         ...prev,
-        discoveredEasterEggs: [...prev.discoveredEasterEggs, eggId],
+        discoveredEasterEggs: nextEggs,
         bestElevatorScore: prev.bestElevatorScore + 50,
       };
       saveProgress(updated);
       return updated;
     });
-    return wasNew;
+    return true;
+  }, []);
+
+  const handleElevatorProgress = useCallback((runScore: number, runArr: number) => {
+    setProgress((prev) => {
+      const nextScore = Math.max(prev.bestElevatorScore, runScore);
+      const nextArr = Math.max(prev.bestElevatorArr, runArr);
+      if (nextScore === prev.bestElevatorScore && nextArr === prev.bestElevatorArr) {
+        return prev;
+      }
+      const updated: StudioProgress = {
+        ...prev,
+        bestElevatorScore: nextScore,
+        bestElevatorArr: nextArr,
+      };
+      saveProgress(updated);
+      return updated;
+    });
   }, []);
 
   const handleChangeCertName = useCallback((name: string) => {
@@ -145,7 +174,15 @@ export default function App() {
   return (
     <>
       <div className="app-shell">
-        <a className="skip-link" href="#main-content">
+        <a
+          className="skip-link"
+          href="#main-content"
+          onClick={(e) => {
+            e.preventDefault();
+            mainPaneRef.current?.focus();
+            mainPaneRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }}
+        >
           Skip to main content
         </a>
 
@@ -169,7 +206,7 @@ export default function App() {
             onResetProgress={handleResetProgress}
           />
 
-          <main id="main-content" className="main-pane" tabIndex={-1}>
+          <main ref={mainPaneRef} id="main-content" className="main-pane" tabIndex={-1}>
             <div className="pane-bar">
               <button
                 type="button"
@@ -190,6 +227,7 @@ export default function App() {
                 bestElevatorScore={progress.bestElevatorScore}
                 discoveredEasterEggs={progress.discoveredEasterEggs}
                 onDiscoverEasterEgg={handleDiscoverEasterEgg}
+                onElevatorProgress={handleElevatorProgress}
                 onOpenCertificate={() => setCertOpen(true)}
                 onElevatorCompleted={handleElevatorCompleted}
                 onPillarMastered={handlePillarMastered}

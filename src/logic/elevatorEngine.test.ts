@@ -90,14 +90,41 @@ describe('elevatorEngine (20-Scenario Pool & Non-Repeating Dynamic Mixer)', () =
     expect(res.dealValueAwarded).toBe(25);
   });
 
-  it('validates Floor 50 Penthouse (all 5 pillars) across all 4 scenario sets', () => {
+  it('validates Floor 50 Penthouse (all 5 pillars) and requires 5/5 matches for Bullseye bonus', () => {
     for (const set of ELEVATOR_SCENARIO_SETS) {
       const floor50 = set.floors[4];
       const res = evaluateElevatorPitch(floor50, floor50.bullseyeProductIds, 20, 5);
       expect(res.outcome).toBe('success');
       expect(res.isBullseye).toBe(true);
+      expect(res.bullseyeBonus).toBe(75);
       expect(res.dealValueAwarded).toBe(50);
     }
+
+    // Partial match (3/5 bullseye + 2 valid alternates on Set A Floor 50) succeeds without Bullseye bonus
+    const floor50A = ELEVATOR_SCENARIO_SETS[0].floors[4];
+    const partialRes = evaluateElevatorPitch(
+      floor50A,
+      ['hyperarmor', 'avi', 'tanzu-platform', 'truesource-data-services', 'agentminder'],
+      20,
+      5,
+    );
+    expect(partialRes.outcome).toBe('success');
+    expect(partialRes.isBullseye).toBe(false);
+    expect(partialRes.bullseyeBonus).toBe(0);
+    expect(partialRes.dealValueAwarded).toBe(50);
+  });
+
+  it('includes every product referenced in floor requirements/hints inside that floor deck', () => {
+    const byId = new Map(
+      ELEVATOR_SCENARIO_SETS.flatMap((s) => s.floors).map((f) => [f.id, f]),
+    );
+    expect(byId.get('a-f10-hypervisor-lateral')?.deckProductIds).toContain('atp');
+    expect(byId.get('a-f20-private-ai-k8s')?.deckProductIds).toContain('vdefend');
+    expect(byId.get('b-f20-drift-dem')?.deckProductIds).toEqual(
+      expect.arrayContaining(['edge-swg', 'clarity']),
+    );
+    expect(byId.get('b-f40-zos-zero-trust')?.deckProductIds).toContain('mgmt-db2');
+    expect(byId.get('d-f20-batch-db2-spring')?.deckProductIds).toContain('mgmt-db2');
   });
 
   it('flags wrong-pillar and duplicate-pillar conflicts using the 30-product catalog', () => {

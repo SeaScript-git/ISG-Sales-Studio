@@ -169,13 +169,10 @@ export function evaluateElevatorPitch(
     };
   }
 
-  // Success — all required Pillars uniquely covered!
+  // Success — all required Pillars uniquely covered; Bullseye requires ALL signature picks
   const bullseyeSet = new Set(floor.bullseyeProductIds);
   const bullseyeMatches = uniqueIds.filter((id) => bullseyeSet.has(id)).length;
-  const isBullseye =
-    floor.requiredPillars.length <= 2
-      ? bullseyeMatches === floor.requiredPillars.length
-      : bullseyeMatches >= Math.min(3, floor.requiredPillars.length);
+  const isBullseye = bullseyeMatches === floor.requiredPillars.length;
 
   const basePoints = 150 * floor.requiredPillars.length * clampedStreak;
   const bullseyeBonus = isBullseye ? 75 : 0;

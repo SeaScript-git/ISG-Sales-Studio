@@ -74,7 +74,11 @@ describe('ISG Broadcom Portfolio Data (30 official slide products)', () => {
     }
 
     const vcfPais = getProductById('vcf-pais');
-    expect(vcfPais?.licensingNote).toContain('EMEA');
+    expect(vcfPais?.licensingNote).toContain('EEA');
     expect(vcfPais?.licensingNote).toContain('add-on');
+
+    expect(getProductById('hyperarmor')?.division).toBe('VCF');
+    expect(getProductById('cbx')?.name).toContain('Carbon Black XDR');
+    expect(DIVISIONS.find((d) => d.code === 'IMS')?.name).toBe('Identity Management Security');
   });
 });
